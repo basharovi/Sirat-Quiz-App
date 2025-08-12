@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Knockout.js To-Do List Exercise</title>
+</head>
+<body>
+  <h1>My To-Do List</h1>
+  <p>
+    New Task: <input data-bind="value: newTaskText, valueUpdate: 'input'" />
+    <button data-bind="click: addTask, enable: newTaskText().length > 0">Add Task</button>
+  </p>
+  <p data-bind="if: tasks().length === 0">
+    No tasks yet! Add one above.
+  </p>
+  <p>Total Tasks: <span data-bind="text: taskCount"></span></p>
+  <ul data-bind="foreach: tasks">
+    <li data-bind="text: $data"></li>
+  </ul>
+  <button data-bind="click: clearTasks, enable: tasks().length > 0">Clear All Tasks</button>
+
+  <script src="https://knockoutjs.com/downloads/knockout-3.5.1.js"></script>
+  <script>
+    function TodoViewModel() {
+      // Your code here
+      this.newTaskText = ko.observable('');
+      this.tasks = ko.observableArray([]);
+
+      this.addTask = function() {
+        this.tasks.push(this.newTaskText());
+        this.newTaskText('');
+      };
+
+      this.taskCount = ko.computed(() => this.tasks().length, this);
+
+      this.clearTasks = () => {
+        this.tasks([]);
+      }
+    }
+
+    ko.applyBindings(new TodoViewModel());
+  </script>
+</body>
+</html>

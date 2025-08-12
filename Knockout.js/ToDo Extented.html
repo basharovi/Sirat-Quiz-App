@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Knockout.js To-Do List Extension</title>
+  <style>
+    .completed { text-decoration: line-through; color: gray; }
+  </style>
+</head>
+<body>
+  <h1>Extended To-Do List</h1>
+  <p>
+    New Task: <input data-bind="value: newTaskText, valueUpdate: 'input'" />
+    <button data-bind="click: addTask, enable: newTaskText().length > 0">Add Task</button>
+  </p>
+  <p data-bind="if: tasks().length === 0">
+    No tasks yet! Add one above.
+  </p>
+  <p data-bind="with: tasks()[0]">
+    First Task: <span data-bind="text: text"></span>
+    (Completed: <span data-bind="text: completed"></span>)
+  </p>
+  <p>
+    Tasks: <span data-bind="text: taskCount"></span> total,
+    <span data-bind="text: completedTaskCount"></span> completed
+  </p>
+  <button data-bind="click: toggleAllTasks, enable: tasks().length > 0">Toggle All Tasks</button>
+  <ul data-bind="foreach: tasks">
+    <li>
+      <input type="checkbox" data-bind="checked: completed" />
+      <span data-bind="text: text, css: { completed: completed }"></span>
+    </li>
+  </ul>
+  <button data-bind="click: clearTasks, enable: tasks().length > 0">Clear All Tasks</button>
+
+  <script src="https://knockoutjs.com/downloads/knockout-3.5.1.js"></script>
+  <script>
+    function TodoViewModel() {
+      this.newTaskText = ko.observable('');
+      this.tasks = ko.observableArray([]);
+
+      this.taskCount = ko.computed(function() {
+        return this.tasks().length;
+      }, this);
+
+      this.completedTaskCount = ko.computed(function() {
+        return this.tasks().filter(task => task.completed()).length;
+      }, this);
+
+      this.addTask = () => {
+        const text = this.newTaskText().trim();
+        if (text) {
+          this.tasks.push({
+            text: ko.observable(text),
+            completed: ko.observable(false)
+          });
+          this.newTaskText('');
+        }
+      };
+
+      this.clearTasks = () => {
+        this.tasks([]);
+      };
+
+      let isToogled = false;
+
+      this.toggleAllTasks = () => {
+        // Your code here
+        isToogled = !isToogled;
+        this.tasks().forEach(e => {
+            e.completed(isToogled);
+        });
+      };
+    }
+
+    ko.applyBindings(new TodoViewModel());
+  </script>
+</body>
+</html>
