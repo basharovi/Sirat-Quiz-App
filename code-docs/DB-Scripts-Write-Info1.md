@@ -556,24 +556,141 @@ rebuild with (data_compression = page, fillfactor = 85)
 
 ## Validation Rules and Checks
 
-### 1. SQL Script Rules Checking Manager Validates:
+### 1. Automated Testing Framework
+
+Cantaloupe uses a comprehensive automated testing framework located in `C:\Cantaloupe\Versioned\main\Src\Common\DatabaseTests\DatabaseTests.csproj` that validates ALL database scripts. This testing framework includes:
+
+#### A. **ScriptSyntaxTester** - SQL Syntax Validation
+- **Uses TSql140Parser** (SQL Server 2017 compatibility)
+- **Validates** all scripts for correct T-SQL syntax
+- **Prevents** higher version SQL features from reaching production
+- **Applies to:** All versioned scripts
+
+#### B. **CodeAnalysisTester** - Advanced SQL Code Analysis
+Uses `SqlServerCodeAnalysis` engine with multiple validation rules:
+
+**LowerCaseKeywordsRule:**
+- ❌ **REJECTS** scripts with uppercase SQL keywords
+- ✅ **REQUIRES** `create`, `alter`, `select`, `insert`, etc. (not `CREATE`, `ALTER`)
+- ✅ **REQUIRES** `go` statements in lowercase
+- **Exception:** Data types like `varchar`, `int`, `datetime2` must be lowercase
+
+**SpBackupTableRule:**
+- ❌ **REJECTS** scripts with UPDATE/DELETE/DROP/TRUNCATE/MERGE without prior backup
+- ✅ **REQUIRES** `execute sp_BackupTable 'TableName'` before destructive operations
+- **Exemptions:** 
+  - Operations inside stored procedures/triggers
+  - Temporary tables (starting with #)
+  - Tables specified in `--opt: no-backup:TableName` directive
+
+**ProhibitedFunctionCallRule:**
+- ❌ **REJECTS** usage of prohibited date functions:
+  - `getdate()`, `getutcdate()`, `current_timestamp`, `sysdatetime()`, `sysdatetimeoffset()`
+- ✅ **REQUIRES** `sysutcdatetime()` for all datetime operations
+
+**MinimalTableAliasLengthRule:**
+- ❌ **REJECTS** table aliases shorter than 3 characters
+- ✅ **REQUIRES** meaningful aliases like `per` (not `p`) for `Permission`
+- **Configuration:** Set in `.editorconfig` with `sql_minimal_table_alias_length = 3`
+
+**IndentSizeRules** (Multiple rules for different statements):
+- **Validates** proper indentation for SELECT, INSERT, UPDATE, DELETE, FROM statements
+- **Enforces** consistent spacing and formatting
+
+#### C. **RollBackSectionTester** - Rollback Validation
+- **Validates** that rollback instructions in header comments actually work
+- **Tests** rollback by:
+  1. Applying the script to test database
+  2. Executing rollback commands from header
+  3. Re-applying the script to verify it works again
+- **Exemptions:** Scripts with `-- ignore rollback` on first line
+
+#### D. **ScriptIndentTester** - Formatting Rules
+- ❌ **REJECTS** scripts containing tab characters
+- ✅ **REQUIRES** spaces for all indentation (4 spaces per .editorconfig)
+
+#### E. **ScriptLineEndingTester** - Line Ending Validation
+- ❌ **REJECTS** scripts with Unix (LF) line endings
+- ✅ **REQUIRES** Windows (CRLF) line endings for all scripts
+
+#### F. **IndexCompressionTester** - Performance Validation
+- **Tests** that index compression settings are maintained after script execution
+- **Validates** performance implications of schema changes
+
+### 2. Script Directive System
+
+Scripts can include special directives to modify validation behavior:
+
+#### A. **Formatting Directives**
+```sql
+--opt: no-format
+-- Disables code analysis rules for this script
+```
+
+#### B. **Backup Exemption Directives**
+```sql
+--opt: no-backup:TableName
+-- Exempts specific table from requiring sp_BackupTable
+```
+
+#### C. **Multiple Directives**
+```sql
+--opt: no-backup:Table1, no-backup:Table2, no-format
+-- Multiple directives on same line
+```
+
+### 3. EditorConfig Integration
+
+The system uses `.editorconfig` files for configuration:
+
+**Main configuration in `C:\Cantaloupe\Versioned\main\DBScripts\.editorconfig`:**
+```ini
+[*.sql]
+sql_minimal_table_alias_length = 3
+indent_size = 4
+indent_style = space
+end_of_line = crlf
+trim_trailing_whitespace = true
+```
+
+### 4. Test Execution Scope
+
+**Automated testing covers:**
+- **QA Folder:** `DBScripts/QA/**/*.sql`
+- **OneTime Scripts:** `DBScripts/OneTime/**/*.sql` 
+- **SimpleSqlReports:** `DBScripts/SimpleSqlReports/**/*.sql`
+- **RecurringSql:** `DBScripts/RecurringSql/**/*.sql`
+
+**Database Types Tested:**
+- **Customer Database** scripts (`cdb_*.sql`)
+- **SeedMaster Database** scripts (`sm_*.sql`)
+- **NoLogBackup Database** scripts (`nlb_*.sql`)
+
+### 5. SQL Script Rules Checking Manager Validates:
 
 #### A. File Naming Rules
 - ❌ **Will REJECT** scripts with incorrect naming patterns
 - ❌ **Will REJECT** scripts without proper version numbering
 - ❌ **Will REJECT** scripts with lowercase or snake_case descriptions
 
-#### B. SQL Syntax Rules
-- ❌ **Will REJECT** scripts using lowercase for table/column names
-- ❌ **Will REJECT** scripts without explicit column lists in INSERT
-- ❌ **Will REJECT** scripts without proper PascalCase naming
+#### B. SQL Syntax Rules  
+- ❌ **Will REJECT** scripts using uppercase SQL keywords (`CREATE` vs `create`)
+- ❌ **Will REJECT** scripts without lowercase function names
+- ❌ **Will REJECT** scripts with prohibited date functions
+- ❌ **Will REJECT** scripts with short table aliases (< 3 chars)
 
 #### C. Structure Rules
-- ❌ **Will REJECT** scripts without rollback instructions
-- ❌ **Will REJECT** scripts missing sp_BackupTable before destructive operations
-- ❌ **Will REJECT** scripts without proper error handling
+- ❌ **Will REJECT** scripts without rollback instructions in header
+- ❌ **Will REJECT** scripts missing `sp_BackupTable` before destructive operations  
+- ❌ **Will REJECT** scripts with tab characters or wrong line endings
+- ❌ **Will REJECT** scripts where rollback instructions don't actually work
 
-### 2. Pre-Deployment Validation Checklist
+#### D. Advanced Validation
+- ❌ **Will REJECT** scripts that break index compression settings
+- ❌ **Will REJECT** scripts with incorrect indentation patterns
+- ❌ **Will REJECT** scripts that can't be parsed by TSql140Parser
+
+### 6. Pre-Deployment Validation Checklist
 
 ```sql
 -- ✅ Check 1: Naming convention compliance
@@ -587,25 +704,80 @@ drop table PermissionBundle
 -- ✅ Check 3: Backup before destructive operations
 execute sp_BackupTable 'Permission'
 
--- ✅ Check 4: PascalCase for all identifiers
-create table PermissionBundle (
-    PermissionBundleId int identity(1,1) -- ✅ PascalCase
-    constraint PK_PermissionBundle primary key clustered (PermissionBundleId), -- ✅ PascalCase
-    Name varchar(100) not null -- ✅ PascalCase
-    constraint UQ_PermissionBundle_Name unique -- ✅ PascalCase constraint name
+-- ✅ Check 4: Lowercase SQL keywords  
+create table PermissionBundle ( -- ✅ lowercase 'create'
+    PermissionBundleId int identity(1,1) -- ✅ lowercase 'int', 'identity'
+    constraint PK_PermissionBundle primary key clustered (PermissionBundleId), -- ✅ lowercase keywords
+    Name varchar(100) not null -- ✅ lowercase 'varchar', 'not', 'null'
+    constraint UQ_PermissionBundle_Name unique -- ✅ lowercase 'constraint', 'unique'
 );
 
--- ✅ Check 5: Explicit column lists
+-- ✅ Check 5: Proper date functions
+select sysutcdatetime() as CurrentTime -- ✅ sysutcdatetime() not getdate()
+
+-- ✅ Check 6: Table alias length (minimum 3 characters)
+select per.PermissionKey, bun.Name -- ✅ 'per' and 'bun' are 3+ chars
+from Permission per -- ✅ meaningful alias
+join PermissionBundle bun on per.PermissionBundleId = bun.PermissionBundleId
+
+-- ✅ Check 7: Explicit column lists
 insert Permission (PermissionKey, PermissionDescription, CreatedBy) -- ✅ Explicit columns
 values ('Aeon.Access', 'Access to AEON platform', 'system')
 
--- ✅ Check 6: Proper error handling
+-- ✅ Check 8: PascalCase for identifiers
+create table PermissionBundle ( -- ✅ PascalCase table name
+    PermissionBundleId int, -- ✅ PascalCase column name
+    constraint PK_PermissionBundle primary key (PermissionBundleId) -- ✅ PascalCase constraint
+);
+
+-- ✅ Check 9: Proper indentation (4 spaces, no tabs)
+select 
+    per.PermissionKey,
+    per.PermissionDescription
+from Permission per
+where per.Deleted = 0
+
+-- ✅ Check 10: Windows line endings (CRLF)
+-- Script must be saved with Windows line endings
+
+-- ✅ Check 11: Rollback instructions that actually work
+/*
+ROLLBACK:
+drop table PermissionBundle
+*/
+
+-- ✅ Check 12: Proper error handling
 if @@error <> 0
 begin
     raiserror('Operation failed', 16, 1)
     return
 end
 ```
+
+### 7. Running the Validation Tests
+
+**To validate your scripts before deployment:**
+
+```bash
+# Navigate to the DatabaseTests project
+cd "C:\Cantaloupe\Versioned\main\Src\Common\DatabaseTests"
+
+# Run all database script validation tests
+dotnet test
+
+# Run specific test categories
+dotnet test --filter "Category=ScriptSyntax"
+dotnet test --filter "Category=CodeAnalysis" 
+dotnet test --filter "Category=RollbackValidation"
+```
+
+**Test Categories:**
+- **ScriptSyntaxTester**: T-SQL syntax validation
+- **CodeAnalysisTester**: Advanced code quality rules
+- **RollBackSectionTester**: Rollback instruction validation  
+- **ScriptIndentTester**: Formatting and indentation
+- **ScriptLineEndingTester**: Line ending validation
+- **IndexCompressionTester**: Performance impact validation
 
 ---
 
@@ -862,29 +1034,55 @@ values ('NewPermission', 999)
 - [ ] Determine if script needs `#NOTRAN` or `#UNBOUND` suffix
 
 ### While Writing Your Script:
-- [ ] Add rollback instructions in header comment
+- [ ] Add rollback instructions in header comment (working rollback commands)
 - [ ] Use `execute sp_BackupTable 'TableName'` before destructive operations
+- [ ] Use **lowercase** for ALL SQL keywords (`create`, `alter`, `select`, `insert`)
 - [ ] Use PascalCase for ALL table names, column names, and constraints
 - [ ] Use explicit column lists in INSERT statements
+- [ ] Use `sysutcdatetime()` instead of `getdate()`, `getutcdate()`, etc.
+- [ ] Use table aliases of 3+ characters (`per` not `p`)
 - [ ] Add proper error handling and validation
-- [ ] Include meaningful comments for complex operations
+- [ ] Use 4-space indentation (no tabs)
+- [ ] Ensure Windows (CRLF) line endings
 
 ### Before Submitting Your Script:
+- [ ] **Run the DatabaseTests project to validate your script**
 - [ ] Verify file name matches pattern exactly
-- [ ] Test rollback instructions work
-- [ ] Check that all identifiers use PascalCase
+- [ ] Test rollback instructions work by running them
+- [ ] Check that all SQL keywords are lowercase
 - [ ] Ensure script is idempotent (can run multiple times safely)
 - [ ] Validate that all referenced objects exist
+- [ ] Verify no prohibited date functions are used
 
 ### Script Quality Check:
-- [ ] No lowercase table/column names
-- [ ] No snake_case identifiers
+- [ ] No uppercase SQL keywords (`CREATE` → `create`)
+- [ ] No prohibited date functions (`getdate()` → `sysutcdatetime()`)
+- [ ] No short table aliases (< 3 characters)
+- [ ] No tab characters (spaces only)
 - [ ] No missing backup operations
 - [ ] No unsafe object drops
+- [ ] Working rollback instructions in header
 - [ ] Clear and descriptive naming throughout
+
+### Automated Testing Integration:
+- [ ] Script passes `ScriptSyntaxTester` (T-SQL syntax validation)
+- [ ] Script passes `CodeAnalysisTester` (advanced quality rules)
+- [ ] Script passes `RollBackSectionTester` (rollback validation)
+- [ ] Script passes `ScriptIndentTester` (formatting rules)
+- [ ] Script passes `ScriptLineEndingTester` (line ending validation)
 
 ---
 
-**Remember: The SQL script rules checking manager will reject any script that doesn't follow these conventions exactly. When in doubt, examine existing scripts in the same directory for reference patterns.**
+**Remember: All database scripts are automatically validated by the comprehensive testing framework in `C:\Cantaloupe\Versioned\main\Src\Common\DatabaseTests\DatabaseTests.csproj`. The system will reject any script that doesn't follow these conventions exactly, including:**
 
-This guide ensures your database scripts maintain the high quality and consistency standards required by the Cantaloupe development team.
+- **Syntax errors** (TSql140Parser validation)
+- **Uppercase SQL keywords** (must be lowercase)  
+- **Missing backup operations** (sp_BackupTable required)
+- **Prohibited date functions** (use sysutcdatetime() only)
+- **Short table aliases** (minimum 3 characters)
+- **Wrong formatting** (tabs, line endings, indentation)
+- **Non-functional rollback instructions** (tested automatically)
+
+**When in doubt, run the DatabaseTests project to validate your script before submission. The automated testing will catch issues that manual review might miss.**
+
+This guide ensures your database scripts maintain the high quality and consistency standards required by the Cantaloupe development team and will pass all automated validation tests.
