@@ -1,0 +1,932 @@
+<!DOCTYPE html><html><head>
+      <title>DeliveryUserWorkFlowDiagram.Part5</title>
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      
+      <link rel="stylesheet" href="file:///c:\Users\bovi\.vscode\extensions\shd101wyy.markdown-preview-enhanced-0.8.18\crossnote\dependencies\katex\katex.min.css">
+      
+      
+      <script type="text/javascript" src="file:///c:\Users\bovi\.vscode\extensions\shd101wyy.markdown-preview-enhanced-0.8.18\crossnote\dependencies\mermaid\mermaid.min.js" charset="UTF-8"></script>
+      
+      
+      <style>
+      code[class*=language-],pre[class*=language-]{color:#333;background:0 0;font-family:Consolas,"Liberation Mono",Menlo,Courier,monospace;text-align:left;white-space:pre;word-spacing:normal;word-break:normal;word-wrap:normal;line-height:1.4;-moz-tab-size:8;-o-tab-size:8;tab-size:8;-webkit-hyphens:none;-moz-hyphens:none;-ms-hyphens:none;hyphens:none}pre[class*=language-]{padding:.8em;overflow:auto;border-radius:3px;background:#f5f5f5}:not(pre)>code[class*=language-]{padding:.1em;border-radius:.3em;white-space:normal;background:#f5f5f5}.token.blockquote,.token.comment{color:#969896}.token.cdata{color:#183691}.token.doctype,.token.macro.property,.token.punctuation,.token.variable{color:#333}.token.builtin,.token.important,.token.keyword,.token.operator,.token.rule{color:#a71d5d}.token.attr-value,.token.regex,.token.string,.token.url{color:#183691}.token.atrule,.token.boolean,.token.code,.token.command,.token.constant,.token.entity,.token.number,.token.property,.token.symbol{color:#0086b3}.token.prolog,.token.selector,.token.tag{color:#63a35c}.token.attr-name,.token.class,.token.class-name,.token.function,.token.id,.token.namespace,.token.pseudo-class,.token.pseudo-element,.token.url-reference .token.variable{color:#795da3}.token.entity{cursor:help}.token.title,.token.title .token.punctuation{font-weight:700;color:#1d3e81}.token.list{color:#ed6a43}.token.inserted{background-color:#eaffea;color:#55a532}.token.deleted{background-color:#ffecec;color:#bd2c00}.token.bold{font-weight:700}.token.italic{font-style:italic}.language-json .token.property{color:#183691}.language-markup .token.tag .token.punctuation{color:#333}.language-css .token.function,code.language-css{color:#0086b3}.language-yaml .token.atrule{color:#63a35c}code.language-yaml{color:#183691}.language-ruby .token.function{color:#333}.language-markdown .token.url{color:#795da3}.language-makefile .token.symbol{color:#795da3}.language-makefile .token.variable{color:#183691}.language-makefile .token.builtin{color:#0086b3}.language-bash .token.keyword{color:#0086b3}pre[data-line]{position:relative;padding:1em 0 1em 3em}pre[data-line] .line-highlight-wrapper{position:absolute;top:0;left:0;background-color:transparent;display:block;width:100%}pre[data-line] .line-highlight{position:absolute;left:0;right:0;padding:inherit 0;margin-top:1em;background:hsla(24,20%,50%,.08);background:linear-gradient(to right,hsla(24,20%,50%,.1) 70%,hsla(24,20%,50%,0));pointer-events:none;line-height:inherit;white-space:pre}pre[data-line] .line-highlight:before,pre[data-line] .line-highlight[data-end]:after{content:attr(data-start);position:absolute;top:.4em;left:.6em;min-width:1em;padding:0 .5em;background-color:hsla(24,20%,50%,.4);color:#f4f1ef;font:bold 65%/1.5 sans-serif;text-align:center;vertical-align:.3em;border-radius:999px;text-shadow:none;box-shadow:0 1px #fff}pre[data-line] .line-highlight[data-end]:after{content:attr(data-end);top:auto;bottom:.4em}html body{font-family:'Helvetica Neue',Helvetica,'Segoe UI',Arial,freesans,sans-serif;font-size:16px;line-height:1.6;color:#333;background-color:#fff;overflow:initial;box-sizing:border-box;word-wrap:break-word}html body>:first-child{margin-top:0}html body h1,html body h2,html body h3,html body h4,html body h5,html body h6{line-height:1.2;margin-top:1em;margin-bottom:16px;color:#000}html body h1{font-size:2.25em;font-weight:300;padding-bottom:.3em}html body h2{font-size:1.75em;font-weight:400;padding-bottom:.3em}html body h3{font-size:1.5em;font-weight:500}html body h4{font-size:1.25em;font-weight:600}html body h5{font-size:1.1em;font-weight:600}html body h6{font-size:1em;font-weight:600}html body h1,html body h2,html body h3,html body h4,html body h5{font-weight:600}html body h5{font-size:1em}html body h6{color:#5c5c5c}html body strong{color:#000}html body del{color:#5c5c5c}html body a:not([href]){color:inherit;text-decoration:none}html body a{color:#08c;text-decoration:none}html body a:hover{color:#00a3f5;text-decoration:none}html body img{max-width:100%}html body>p{margin-top:0;margin-bottom:16px;word-wrap:break-word}html body>ol,html body>ul{margin-bottom:16px}html body ol,html body ul{padding-left:2em}html body ol.no-list,html body ul.no-list{padding:0;list-style-type:none}html body ol ol,html body ol ul,html body ul ol,html body ul ul{margin-top:0;margin-bottom:0}html body li{margin-bottom:0}html body li.task-list-item{list-style:none}html body li>p{margin-top:0;margin-bottom:0}html body .task-list-item-checkbox{margin:0 .2em .25em -1.8em;vertical-align:middle}html body .task-list-item-checkbox:hover{cursor:pointer}html body blockquote{margin:16px 0;font-size:inherit;padding:0 15px;color:#5c5c5c;background-color:#f0f0f0;border-left:4px solid #d6d6d6}html body blockquote>:first-child{margin-top:0}html body blockquote>:last-child{margin-bottom:0}html body hr{height:4px;margin:32px 0;background-color:#d6d6d6;border:0 none}html body table{margin:10px 0 15px 0;border-collapse:collapse;border-spacing:0;display:block;width:100%;overflow:auto;word-break:normal;word-break:keep-all}html body table th{font-weight:700;color:#000}html body table td,html body table th{border:1px solid #d6d6d6;padding:6px 13px}html body dl{padding:0}html body dl dt{padding:0;margin-top:16px;font-size:1em;font-style:italic;font-weight:700}html body dl dd{padding:0 16px;margin-bottom:16px}html body code{font-family:Menlo,Monaco,Consolas,'Courier New',monospace;font-size:.85em;color:#000;background-color:#f0f0f0;border-radius:3px;padding:.2em 0}html body code::after,html body code::before{letter-spacing:-.2em;content:'\00a0'}html body pre>code{padding:0;margin:0;word-break:normal;white-space:pre;background:0 0;border:0}html body .highlight{margin-bottom:16px}html body .highlight pre,html body pre{padding:1em;overflow:auto;line-height:1.45;border:#d6d6d6;border-radius:3px}html body .highlight pre{margin-bottom:0;word-break:normal}html body pre code,html body pre tt{display:inline;max-width:initial;padding:0;margin:0;overflow:initial;line-height:inherit;word-wrap:normal;background-color:transparent;border:0}html body pre code:after,html body pre code:before,html body pre tt:after,html body pre tt:before{content:normal}html body blockquote,html body dl,html body ol,html body p,html body pre,html body ul{margin-top:0;margin-bottom:16px}html body kbd{color:#000;border:1px solid #d6d6d6;border-bottom:2px solid #c7c7c7;padding:2px 4px;background-color:#f0f0f0;border-radius:3px}@media print{html body{background-color:#fff}html body h1,html body h2,html body h3,html body h4,html body h5,html body h6{color:#000;page-break-after:avoid}html body blockquote{color:#5c5c5c}html body pre{page-break-inside:avoid}html body table{display:table}html body img{display:block;max-width:100%;max-height:100%}html body code,html body pre{word-wrap:break-word;white-space:pre}}.markdown-preview{width:100%;height:100%;box-sizing:border-box}.markdown-preview ul{list-style:disc}.markdown-preview ul ul{list-style:circle}.markdown-preview ul ul ul{list-style:square}.markdown-preview ol{list-style:decimal}.markdown-preview ol ol,.markdown-preview ul ol{list-style-type:lower-roman}.markdown-preview ol ol ol,.markdown-preview ol ul ol,.markdown-preview ul ol ol,.markdown-preview ul ul ol{list-style-type:lower-alpha}.markdown-preview .newpage,.markdown-preview .pagebreak{page-break-before:always}.markdown-preview pre.line-numbers{position:relative;padding-left:3.8em;counter-reset:linenumber}.markdown-preview pre.line-numbers>code{position:relative}.markdown-preview pre.line-numbers .line-numbers-rows{position:absolute;pointer-events:none;top:1em;font-size:100%;left:0;width:3em;letter-spacing:-1px;border-right:1px solid #999;-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none}.markdown-preview pre.line-numbers .line-numbers-rows>span{pointer-events:none;display:block;counter-increment:linenumber}.markdown-preview pre.line-numbers .line-numbers-rows>span:before{content:counter(linenumber);color:#999;display:block;padding-right:.8em;text-align:right}.markdown-preview .mathjax-exps .MathJax_Display{text-align:center!important}.markdown-preview:not([data-for=preview]) .code-chunk .code-chunk-btn-group{display:none}.markdown-preview:not([data-for=preview]) .code-chunk .status{display:none}.markdown-preview:not([data-for=preview]) .code-chunk .output-div{margin-bottom:16px}.markdown-preview .md-toc{padding:0}.markdown-preview .md-toc .md-toc-link-wrapper .md-toc-link{display:inline;padding:.25rem 0}.markdown-preview .md-toc .md-toc-link-wrapper .md-toc-link div,.markdown-preview .md-toc .md-toc-link-wrapper .md-toc-link p{display:inline}.markdown-preview .md-toc .md-toc-link-wrapper.highlighted .md-toc-link{font-weight:800}.scrollbar-style::-webkit-scrollbar{width:8px}.scrollbar-style::-webkit-scrollbar-track{border-radius:10px;background-color:transparent}.scrollbar-style::-webkit-scrollbar-thumb{border-radius:5px;background-color:rgba(150,150,150,.66);border:4px solid rgba(150,150,150,.66);background-clip:content-box}html body[for=html-export]:not([data-presentation-mode]){position:relative;width:100%;height:100%;top:0;left:0;margin:0;padding:0;overflow:auto}html body[for=html-export]:not([data-presentation-mode]) .markdown-preview{position:relative;top:0;min-height:100vh}@media screen and (min-width:914px){html body[for=html-export]:not([data-presentation-mode]) .markdown-preview{padding:2em calc(50% - 457px + 2em)}}@media screen and (max-width:914px){html body[for=html-export]:not([data-presentation-mode]) .markdown-preview{padding:2em}}@media screen and (max-width:450px){html body[for=html-export]:not([data-presentation-mode]) .markdown-preview{font-size:14px!important;padding:1em}}@media print{html body[for=html-export]:not([data-presentation-mode]) #sidebar-toc-btn{display:none}}html body[for=html-export]:not([data-presentation-mode]) #sidebar-toc-btn{position:fixed;bottom:8px;left:8px;font-size:28px;cursor:pointer;color:inherit;z-index:99;width:32px;text-align:center;opacity:.4}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] #sidebar-toc-btn{opacity:1}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc{position:fixed;top:0;left:0;width:300px;height:100%;padding:32px 0 48px 0;font-size:14px;box-shadow:0 0 4px rgba(150,150,150,.33);box-sizing:border-box;overflow:auto;background-color:inherit}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc::-webkit-scrollbar{width:8px}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc::-webkit-scrollbar-track{border-radius:10px;background-color:transparent}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc::-webkit-scrollbar-thumb{border-radius:5px;background-color:rgba(150,150,150,.66);border:4px solid rgba(150,150,150,.66);background-clip:content-box}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc a{text-decoration:none}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc .md-toc{padding:0 16px}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc .md-toc .md-toc-link-wrapper .md-toc-link{display:inline;padding:.25rem 0}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc .md-toc .md-toc-link-wrapper .md-toc-link div,html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc .md-toc .md-toc-link-wrapper .md-toc-link p{display:inline}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc .md-toc .md-toc-link-wrapper.highlighted .md-toc-link{font-weight:800}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .markdown-preview{left:300px;width:calc(100% - 300px);padding:2em calc(50% - 457px - 300px / 2);margin:0;box-sizing:border-box}@media screen and (max-width:1274px){html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .markdown-preview{padding:2em}}@media screen and (max-width:450px){html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .markdown-preview{width:100%}}html body[for=html-export]:not([data-presentation-mode]):not([html-show-sidebar-toc]) .markdown-preview{left:50%;transform:translateX(-50%)}html body[for=html-export]:not([data-presentation-mode]):not([html-show-sidebar-toc]) .md-sidebar-toc{display:none}
+/* Please visit the URL below for more information: */
+/*   https://shd101wyy.github.io/markdown-preview-enhanced/#/customize-css */
+
+      </style>
+      <!-- The content below will be included at the end of the <head> element. --><script type="text/javascript">
+  document.addEventListener("DOMContentLoaded", function () {
+    // your code here
+  });
+</script></head><body for="html-export">
+    
+    
+      <div class="crossnote markdown-preview  ">
+      
+<h1 id="delivery-user-workflow-diagrams---part-5-advanced-workflows">Delivery User Workflow Diagrams - Part 5: Advanced Workflows </h1>
+<h2 id="1-recurring-order-setup-workflow">1. Recurring Order Setup Workflow </h2>
+<div class="mermaid">flowchart TD
+    A[User Selects Create Recurring Order] --&gt; B{Check Permission: DeliveryRecurringOrderEdit}
+    B --&gt;|No Permission| C[Show Access Denied]
+    B --&gt;|Has Permission| D[Show Recurring Order Creation]
+    
+    D --&gt; E[Select Base Order Template]
+    E --&gt; F{Template Selection}
+    F --&gt;|Use Existing Order| G[Select Previous Order as Template]
+    F --&gt;|Use Order Template| H[Select Predefined Template]
+    F --&gt;|Create from Scratch| I[Start with Empty Template]
+    
+    G --&gt; J[Load Selected Order Details]
+    J --&gt; K[Copy Order Items and Settings]
+    K --&gt; L[Modify Template for Recurring Use]
+    
+    H --&gt; M[Load Template Details]
+    M --&gt; N[Apply Template Settings]
+    N --&gt; L
+    
+    I --&gt; O[Enter Order Details Manually]
+    O --&gt; L
+    
+    L --&gt; P[Configure Recurring Schedule]
+    P --&gt; Q{Schedule Type}
+    Q --&gt;|Daily| R[Set Daily Recurrence Options]
+    Q --&gt;|Weekly| S[Set Weekly Recurrence Options]
+    Q --&gt;|Monthly| T[Set Monthly Recurrence Options]
+    Q --&gt;|Custom Pattern| U[Set Custom Recurrence Pattern]
+    
+    R --&gt; V{Daily Options}
+    V --&gt;|Every N Days| W[Specify Day Interval]
+    V --&gt;|Weekdays Only| X[Set Monday-Friday Pattern]
+    V --&gt;|Business Days Only| Y[Exclude Holidays and Weekends]
+    
+    S --&gt; Z{Weekly Options}
+    Z --&gt;|Every N Weeks| AA[Specify Week Interval]
+    Z --&gt;|Specific Weekdays| BB[Select Days of Week]
+    Z --&gt;|Alternating Weeks| CC[Set Alternating Pattern]
+    
+    T --&gt; DD{Monthly Options}
+    DD --&gt;|Same Date Each Month| EE[Specify Monthly Date]
+    DD --&gt;|Last Day of Month| FF[Set End of Month Pattern]
+    DD --&gt;|Specific Week/Day| GG[Set Week and Day Pattern]
+    DD --&gt;|Business Day Adjustment| HH[Adjust for Business Days]
+    
+    U --&gt; II[Custom Pattern Configuration]
+    II --&gt; JJ[Define Irregular Schedule]
+    
+    W --&gt; KK[Set Recurrence Parameters]
+    X --&gt; KK
+    Y --&gt; KK
+    AA --&gt; KK
+    BB --&gt; KK
+    CC --&gt; KK
+    EE --&gt; KK
+    FF --&gt; KK
+    GG --&gt; KK
+    HH --&gt; KK
+    JJ --&gt; KK
+    
+    KK --&gt; LL[Configure Recurrence Limits]
+    LL --&gt; MM{Limit Type}
+    MM --&gt;|End Date| NN[Set Final Occurrence Date]
+    MM --&gt;|Number of Occurrences| OO[Set Maximum Occurrences]
+    MM --&gt;|Run Indefinitely| PP[Set No End Limit]
+    
+    NN --&gt; QQ[Validate End Date]
+    QQ --&gt; RR{Date Validation}
+    RR --&gt;|End Date in Past| SS[Show Error: End date must be future]
+    RR --&gt;|End Date Valid| TT[Accept End Date]
+    
+    OO --&gt; UU[Validate Occurrence Count]
+    UU --&gt; VV{Count Validation}
+    VV --&gt;|Count &lt;= 0| WW[Show Error: Must be positive number]
+    VV --&gt;|Count Valid| XX[Accept Occurrence Count]
+    
+    PP --&gt; YY[Set Unlimited Recurrence]
+    
+    TT --&gt; ZZ[Configure Order Details for Recurrence]
+    XX --&gt; ZZ
+    YY --&gt; ZZ
+    
+    ZZ --&gt; AAA[Set Customer Information]
+    AAA --&gt; BBB[Configure Product/Pack Items]
+    BBB --&gt; CCC[Set Pricing and Quantities]
+    CCC --&gt; DDD[Configure Delivery Settings]
+    DDD --&gt; EEE[Set Special Instructions]
+    
+    EEE --&gt; FFF{Validation Check}
+    FFF --&gt;|Customer Invalid| GGG[Show Error: Invalid customer]
+    FFF --&gt;|Products Invalid| HHH[Show Error: Invalid products]
+    FFF --&gt;|Schedule Conflict| III[Show Error: Schedule conflicts with existing]
+    FFF --&gt;|All Valid| JJJ[Show Recurring Order Preview]
+    
+    JJJ --&gt; KKK[Display Schedule Preview]
+    KKK --&gt; LLL[Show Next 10 Planned Orders]
+    LLL --&gt; MMM{User Action}
+    MMM --&gt;|Modify Schedule| NNN[Return to Schedule Configuration]
+    MMM --&gt;|Modify Template| OOO[Return to Order Template]
+    MMM --&gt;|Save Recurring Order| PPP[Create Recurring Order]
+    MMM --&gt;|Cancel| QQQ[Return to Previous Screen]
+    
+    NNN --&gt; P
+    OOO --&gt; L
+    
+    PPP --&gt; RRR{Save Operation}
+    RRR --&gt;|Save Error| SSS[Show Error: Cannot create recurring order]
+    RRR --&gt;|Save Success| TTT[Create Initial Planned Orders]
+    
+    TTT --&gt; UUU[Generate Next Month's Orders]
+    UUU --&gt; VVV[Show Success &amp; Schedule Summary]
+    
+    SS --&gt; LL
+    WW --&gt; LL
+    GGG --&gt; AAA
+    HHH --&gt; BBB
+    III --&gt; P
+    SSS --&gt; WWW[Allow Retry]
+    WWW --&gt; PPP
+</div><h2 id="2-order-template-management-workflow">2. Order Template Management Workflow </h2>
+<div class="mermaid">flowchart TD
+    A[User Accesses Order Templates] --&gt; B{Check Permission: DeliveryTemplateManage}
+    B --&gt;|No Permission| C[Show Access Denied]
+    B --&gt;|Has Permission| D[Show Template Management Screen]
+    
+    D --&gt; E[Display Available Templates]
+    E --&gt; F{Template Actions}
+    F --&gt;|Create New Template| G[Create Template Wizard]
+    F --&gt;|Edit Template| H[Edit Existing Template]
+    F --&gt;|Copy Template| I[Copy Template to New]
+    F --&gt;|Delete Template| J[Delete Template]
+    F --&gt;|Use Template| K[Apply Template to Order]
+    
+    G --&gt; L[Template Creation Wizard]
+    L --&gt; M[Enter Template Basic Information]
+    M --&gt; N[Set Template Name and Description]
+    N --&gt; O[Choose Template Category]
+    O --&gt; P{Template Category}
+    P --&gt;|Customer Specific| Q[Associate with Customer]
+    P --&gt;|Product Category| R[Associate with Product Type]
+    P --&gt;|General Purpose| S[Set as General Template]
+    P --&gt;|Recurring Order| T[Set as Recurring Template]
+    
+    Q --&gt; U[Select Target Customer]
+    R --&gt; V[Select Product Categories]
+    S --&gt; W[Set General Template Properties]
+    T --&gt; X[Set Recurring Template Properties]
+    
+    U --&gt; Y[Configure Customer-Specific Settings]
+    V --&gt; Z[Configure Product Category Settings]
+    W --&gt; AA[Configure General Settings]
+    X --&gt; BB[Configure Recurring Settings]
+    
+    Y --&gt; CC[Add Template Items]
+    Z --&gt; CC
+    AA --&gt; CC
+    BB --&gt; CC
+    
+    CC --&gt; DD[Product/Pack Selection]
+    DD --&gt; EE{Add Items Method}
+    EE --&gt;|Browse Products| FF[Browse Product Catalog]
+    EE --&gt;|Search Products| GG[Search by Product Name/Code]
+    EE --&gt;|Import from Order| HH[Copy Items from Existing Order]
+    EE --&gt;|Manual Entry| II[Enter Items Manually]
+    
+    FF --&gt; JJ[Select Products from Catalog]
+    GG --&gt; KK[Search and Select Products]
+    HH --&gt; LL[Choose Source Order]
+    II --&gt; MM[Enter Product Details Manually]
+    
+    JJ --&gt; NN[Set Product Quantities and Prices]
+    KK --&gt; NN
+    LL --&gt; OO[Copy Order Items]
+    OO --&gt; PP[Review and Modify Copied Items]
+    PP --&gt; NN
+    MM --&gt; NN
+    
+    NN --&gt; QQ[Configure Item Properties]
+    QQ --&gt; RR{Item Configuration}
+    RR --&gt;|Default Quantities| SS[Set Standard Quantities]
+    RR --&gt;|Price Overrides| TT[Set Custom Pricing]
+    RR --&gt;|Substitution Rules| UU[Configure Product Substitutions]
+    RR --&gt;|Special Instructions| VV[Add Item-Specific Instructions]
+    
+    SS --&gt; WW[Save Item Configuration]
+    TT --&gt; WW
+    UU --&gt; WW
+    VV --&gt; WW
+    
+    WW --&gt; XX{More Items to Add?}
+    XX --&gt;|Yes| DD
+    XX --&gt;|No| YY[Configure Template Settings]
+    
+    YY --&gt; ZZ[Set Default Delivery Settings]
+    ZZ --&gt; AAA[Set Default Payment Terms]
+    AAA --&gt; BBB[Set Template Permissions]
+    BBB --&gt; CCC[Set Template Sharing Options]
+    
+    CCC --&gt; DDD{Template Sharing}
+    DDD --&gt;|Private Template| EEE[Restrict to Current User]
+    DDD --&gt;|Team Template| FFF[Share with User's Team]
+    DDD --&gt;|Company Template| GGG[Share with All Company Users]
+    DDD --&gt;|Public Template| HHH[Make Available to All Users]
+    
+    EEE --&gt; III[Save Template]
+    FFF --&gt; III
+    GGG --&gt; III
+    HHH --&gt; III
+    
+    III --&gt; JJJ{Save Result}
+    JJJ --&gt;|Save Error| KKK[Show Error: Cannot save template]
+    JJJ --&gt;|Save Success| LLL[Show Success &amp; Template Summary]
+    
+    H --&gt; MMM[Load Existing Template]
+    MMM --&gt; NNN[Show Current Template Details]
+    NNN --&gt; OOO{Template Editing Options}
+    OOO --&gt;|Edit Basic Info| PPP[Modify Name/Description/Category]
+    OOO --&gt;|Edit Items| QQQ[Modify Template Items]
+    OOO --&gt;|Edit Settings| RRR[Modify Template Settings]
+    OOO --&gt;|Edit Permissions| SSS[Modify Sharing/Permissions]
+    
+    PPP --&gt; TTT[Update Basic Information]
+    QQQ --&gt; UUU[Modify Item List]
+    RRR --&gt; VVV[Update Template Settings]
+    SSS --&gt; WWW[Update Permissions]
+    
+    UUU --&gt; XXX{Item Modification Type}
+    XXX --&gt;|Add Items| YYY[Add New Items to Template]
+    XXX --&gt;|Remove Items| ZZZ[Remove Items from Template]
+    XXX --&gt;|Modify Items| AAAA[Change Existing Item Properties]
+    
+    YYY --&gt; BBBB[Select Additional Items]
+    ZZZ --&gt; CCCC[Select Items to Remove]
+    AAAA --&gt; DDDD[Modify Item Quantities/Prices]
+    
+    BBBB --&gt; EEEE[Add Items to Template]
+    CCCC --&gt; FFFF[Remove Selected Items]
+    DDDD --&gt; EEEE
+    FFFF --&gt; EEEE
+    
+    TTT --&gt; GGGG[Save Template Changes]
+    VVV --&gt; GGGG
+    WWW --&gt; GGGG
+    EEEE --&gt; GGGG
+    
+    GGGG --&gt; HHHH{Save Result}
+    HHHH --&gt;|Save Error| IIII[Show Error: Cannot save changes]
+    HHHH --&gt;|Save Success| JJJJ[Show Success Message]
+    
+    I --&gt; KKKK[Select Template to Copy]
+    KKKK --&gt; LLLL[Create Copy with New Name]
+    LLLL --&gt; MMMM[Allow Modifications to Copy]
+    MMMM --&gt; G
+    
+    J --&gt; NNNN[Show Delete Confirmation]
+    NNNN --&gt; OOOO{User Confirmation}
+    OOOO --&gt;|Cancel| D
+    OOOO --&gt;|Confirm Delete| PPPP[Check Template Usage]
+    
+    PPPP --&gt; QQQQ{Template In Use?}
+    QQQQ --&gt;|Used in Recurring Orders| RRRR[Show Warning: Template in use]
+    QQQQ --&gt;|Used in Recent Orders| SSSS[Show Warning: Template recently used]
+    QQQQ --&gt;|Not in Use| TTTT[Delete Template]
+    
+    RRRR --&gt; UUUU{User Choice}
+    SSSS --&gt; UUUU
+    UUUU --&gt;|Cancel Delete| D
+    UUUU --&gt;|Force Delete| VVVV[Delete Template and Update References]
+    
+    TTTT --&gt; WWWW{Delete Result}
+    VVVV --&gt; WWWW
+    WWWW --&gt;|Delete Error| XXXX[Show Error: Cannot delete template]
+    WWWW --&gt;|Delete Success| YYYY[Show Success &amp; Refresh List]
+    
+    K --&gt; ZZZZ[Select Template to Apply]
+    ZZZZ --&gt; AAAAA[Apply Template to New Order]
+    AAAAA --&gt; BBBBB[Allow Order Customization]
+    BBBBB --&gt; CCCCC[Proceed with Order Creation]
+    
+    KKK --&gt; MMM
+    IIII --&gt; NNN
+    XXXX --&gt; D
+</div><h2 id="3-multi-level-approval-workflow">3. Multi-Level Approval Workflow </h2>
+<div class="mermaid">flowchart TD
+    A[Order Requires Approval] --&gt; B[Determine Approval Requirements]
+    B --&gt; C{Approval Trigger Analysis}
+    C --&gt;|Order Amount &gt; Limit| D[Amount-Based Approval Required]
+    C --&gt;|Customer Credit Hold| E[Credit Approval Required]
+    C --&gt;|Special Product| F[Product Approval Required]
+    C --&gt;|New Customer| G[New Customer Approval Required]
+    C --&gt;|Custom Pricing| H[Pricing Approval Required]
+    C --&gt;|Delivery Exception| I[Delivery Approval Required]
+    
+    D --&gt; J[Calculate Amount Approval Level]
+    J --&gt; K{Amount Threshold Check}
+    K --&gt;|&lt; $1000| L[Supervisor Approval Only]
+    K --&gt;|$1000-$5000| M[Manager Approval Required]
+    K --&gt;|$5000-$25000| N[Director Approval Required]
+    K --&gt;|&gt; $25000| O[Executive Approval Required]
+    
+    E --&gt; P[Check Customer Credit Status]
+    P --&gt; Q{Credit Status Analysis}
+    Q --&gt;|Temporary Hold| R[Sales Manager Approval]
+    Q --&gt;|Credit Limit Exceeded| S[Credit Manager Approval]
+    Q --&gt;|Payment History Issues| T[Finance Director Approval]
+    
+    F --&gt; U[Identify Special Products]
+    U --&gt; V{Product Category Check}
+    V --&gt;|Controlled Substances| W[Compliance Manager Approval]
+    V --&gt;|High-Value Items| X[Operations Manager Approval]
+    V --&gt;|Custom Products| Y[Product Manager Approval]
+    
+    G --&gt; Z[New Customer Validation]
+    Z --&gt; AA{Customer Status Check}
+    AA --&gt;|No Credit Check| BB[Sales Manager Approval]
+    AA --&gt;|Failed Credit Check| CC[Finance Manager Approval]
+    AA --&gt;|Incomplete Documentation| DD[Customer Service Manager Approval]
+    
+    H --&gt; EE[Analyze Pricing Deviation]
+    EE --&gt; FF{Pricing Analysis}
+    FF --&gt;|&lt; 10% Discount| GG[Sales Rep Manager Approval]
+    FF --&gt;|10-25% Discount| HH[Regional Sales Manager Approval]
+    FF --&gt;|&gt; 25% Discount| II[Sales Director Approval]
+    
+    I --&gt; JJ[Check Delivery Exception Type]
+    JJ --&gt; KK{Delivery Exception Analysis}
+    KK --&gt;|Rush Delivery| LL[Operations Supervisor Approval]
+    KK --&gt;|Special Location| MM[Delivery Manager Approval]
+    KK --&gt;|After Hours Delivery| NN[Operations Manager Approval]
+    
+    L --&gt; OO[Route to Supervisor Queue]
+    M --&gt; PP[Route to Manager Queue]
+    N --&gt; QQ[Route to Director Queue]
+    O --&gt; RR[Route to Executive Queue]
+    R --&gt; PP
+    S --&gt; SS[Route to Credit Manager Queue]
+    T --&gt; TT[Route to Finance Director Queue]
+    W --&gt; UU[Route to Compliance Manager Queue]
+    X --&gt; VV[Route to Operations Manager Queue]
+    Y --&gt; WW[Route to Product Manager Queue]
+    BB --&gt; PP
+    CC --&gt; XX[Route to Finance Manager Queue]
+    DD --&gt; YY[Route to Customer Service Manager Queue]
+    GG --&gt; ZZ[Route to Sales Rep Manager Queue]
+    HH --&gt; AAA[Route to Regional Sales Manager Queue]
+    II --&gt; BBB[Route to Sales Director Queue]
+    LL --&gt; CCC[Route to Operations Supervisor Queue]
+    MM --&gt; DDD[Route to Delivery Manager Queue]
+    NN --&gt; VV
+    
+    OO --&gt; EEE[Supervisor Reviews Order]
+    PP --&gt; FFF[Manager Reviews Order]
+    QQ --&gt; GGG[Director Reviews Order]
+    RR --&gt; HHH[Executive Reviews Order]
+    SS --&gt; III[Credit Manager Reviews Order]
+    TT --&gt; JJJ[Finance Director Reviews Order]
+    UU --&gt; KKK[Compliance Manager Reviews Order]
+    VV --&gt; LLL[Operations Manager Reviews Order]
+    WW --&gt; MMM[Product Manager Reviews Order]
+    XX --&gt; NNN[Finance Manager Reviews Order]
+    YY --&gt; OOO[Customer Service Manager Reviews Order]
+    ZZ --&gt; PPP[Sales Rep Manager Reviews Order]
+    AAA --&gt; QQQ[Regional Sales Manager Reviews Order]
+    BBB --&gt; RRR[Sales Director Reviews Order]
+    CCC --&gt; SSS[Operations Supervisor Reviews Order]
+    DDD --&gt; TTT[Delivery Manager Reviews Order]
+    
+    EEE --&gt; UUU{Supervisor Decision}
+    FFF --&gt; VVV{Manager Decision}
+    GGG --&gt; WWW{Director Decision}
+    HHH --&gt; XXX{Executive Decision}
+    III --&gt; YYY{Credit Manager Decision}
+    JJJ --&gt; ZZZ{Finance Director Decision}
+    KKK --&gt; AAAA{Compliance Manager Decision}
+    LLL --&gt; BBBB{Operations Manager Decision}
+    MMM --&gt; CCCC{Product Manager Decision}
+    NNN --&gt; DDDD{Finance Manager Decision}
+    OOO --&gt; EEEE{Customer Service Manager Decision}
+    PPP --&gt; FFFF{Sales Rep Manager Decision}
+    QQQ --&gt; GGGG{Regional Sales Manager Decision}
+    RRR --&gt; HHHH{Sales Director Decision}
+    SSS --&gt; IIII{Operations Supervisor Decision}
+    TTT --&gt; JJJJ{Delivery Manager Decision}
+    
+    UUU --&gt;|Approve| KKKK[Order Approved at Supervisor Level]
+    UUU --&gt;|Reject| LLLL[Order Rejected by Supervisor]
+    UUU --&gt;|Escalate| MMMM[Escalate to Manager Level]
+    
+    VVV --&gt;|Approve| NNNN[Order Approved at Manager Level]
+    VVV --&gt;|Reject| OOOO[Order Rejected by Manager]
+    VVV --&gt;|Escalate| PPPP[Escalate to Director Level]
+    
+    WWW --&gt;|Approve| QQQQ[Order Approved at Director Level]
+    WWW --&gt;|Reject| RRRR[Order Rejected by Director]
+    WWW --&gt;|Escalate| SSSS[Escalate to Executive Level]
+    
+    XXX --&gt;|Approve| TTTT[Order Approved at Executive Level]
+    XXX --&gt;|Reject| UUUU[Order Rejected by Executive]
+    
+    YYY --&gt;|Approve| VVVV[Credit Approval Granted]
+    YYY --&gt;|Reject| WWWW[Credit Approval Denied]
+    YYY --&gt;|Request More Info| XXXX[Request Additional Credit Information]
+    
+    ZZZ --&gt;|Approve| YYYY[Finance Director Approval Granted]
+    ZZZ --&gt;|Reject| ZZZZ[Finance Director Approval Denied]
+    
+    AAAA --&gt;|Approve| AAAAA[Compliance Approval Granted]
+    AAAA --&gt;|Reject| BBBBB[Compliance Approval Denied]
+    
+    BBBB --&gt;|Approve| CCCCC[Operations Approval Granted]
+    BBBB --&gt;|Reject| DDDDD[Operations Approval Denied]
+    
+    CCCC --&gt;|Approve| EEEEE[Product Approval Granted]
+    CCCC --&gt;|Reject| FFFFF[Product Approval Denied]
+    
+    DDDD --&gt;|Approve| GGGGG[Finance Approval Granted]
+    DDDD --&gt;|Reject| HHHHH[Finance Approval Denied]
+    
+    EEEE --&gt;|Approve| IIIII[Customer Service Approval Granted]
+    EEEE --&gt;|Reject| JJJJJ[Customer Service Approval Denied]
+    
+    FFFF --&gt;|Approve| KKKKK[Sales Rep Manager Approval Granted]
+    FFFF --&gt;|Reject| LLLLL[Sales Rep Manager Approval Denied]
+    
+    GGGG --&gt;|Approve| MMMMM[Regional Sales Approval Granted]
+    GGGG --&gt;|Reject| NNNNN[Regional Sales Approval Denied]
+    
+    HHHH --&gt;|Approve| OOOOO[Sales Director Approval Granted]
+    HHHH --&gt;|Reject| PPPPP[Sales Director Approval Denied]
+    
+    IIII --&gt;|Approve| QQQQQ[Operations Supervisor Approval Granted]
+    IIII --&gt;|Reject| RRRRR[Operations Supervisor Approval Denied]
+    
+    JJJJ --&gt;|Approve| SSSSS[Delivery Manager Approval Granted]
+    JJJJ --&gt;|Reject| TTTTT[Delivery Manager Approval Denied]
+    
+    MMMM --&gt; FFF
+    PPPP --&gt; GGG
+    SSSS --&gt; HHH
+    
+    KKKK --&gt; UUUUU[Check for Additional Approvals Needed]
+    NNNN --&gt; UUUUU
+    QQQQ --&gt; UUUUU
+    TTTT --&gt; UUUUU
+    VVVV --&gt; UUUUU
+    YYYY --&gt; UUUUU
+    AAAAA --&gt; UUUUU
+    CCCCC --&gt; UUUUU
+    EEEEE --&gt; UUUUU
+    GGGGG --&gt; UUUUU
+    IIIII --&gt; UUUUU
+    KKKKK --&gt; UUUUU
+    MMMMM --&gt; UUUUU
+    OOOOO --&gt; UUUUU
+    QQQQQ --&gt; UUUUU
+    SSSSS --&gt; UUUUU
+    
+    UUUUU --&gt; VVVVV{All Required Approvals Obtained?}
+    VVVVV --&gt;|Yes| WWWWW[Order Fully Approved - Release for Processing]
+    VVVVV --&gt;|No| XXXXX[Wait for Additional Approvals]
+    
+    XXXXX --&gt; YYYYY[Continue Approval Process]
+    YYYYY --&gt; B
+    
+    LLLL --&gt; ZZZZZ[Notify Order Rejection to Submitter]
+    OOOO --&gt; ZZZZZ
+    RRRR --&gt; ZZZZZ
+    UUUU --&gt; ZZZZZ
+    WWWW --&gt; ZZZZZ
+    ZZZZ --&gt; ZZZZZ
+    BBBBB --&gt; ZZZZZ
+    DDDDD --&gt; ZZZZZ
+    FFFFF --&gt; ZZZZZ
+    HHHHH --&gt; ZZZZZ
+    JJJJJ --&gt; ZZZZZ
+    LLLLL --&gt; ZZZZZ
+    NNNNN --&gt; ZZZZZ
+    PPPPP --&gt; ZZZZZ
+    RRRRR --&gt; ZZZZZ
+    TTTTT --&gt; ZZZZZ
+    
+    ZZZZZ --&gt; AAAAAA[Log Rejection Reason]
+    AAAAAA --&gt; BBBBBB[Update Order Status to 'Rejected']
+    
+    XXXX --&gt; CCCCCC[Request Additional Documentation]
+    CCCCCC --&gt; DDDDDD[Wait for Customer Response]
+    DDDDDD --&gt; EEEEEE[Review Additional Information]
+    EEEEEE --&gt; III
+</div><h2 id="4-batch-order-processing-workflow">4. Batch Order Processing Workflow </h2>
+<div class="mermaid">flowchart TD
+    A[User Initiates Batch Processing] --&gt; B{Check Permission: DeliveryBatchProcess}
+    B --&gt;|No Permission| C[Show Access Denied]
+    B --&gt;|Has Permission| D[Show Batch Processing Options]
+    
+    D --&gt; E{Batch Processing Type}
+    E --&gt;|Order Status Updates| F[Batch Order Status Updates]
+    E --&gt;|Delivery Confirmations| G[Batch Delivery Confirmations]
+    E --&gt;|Invoice Generation| H[Batch Invoice Generation]
+    E --&gt;|Payment Processing| I[Batch Payment Processing]
+    E --&gt;|Order Cancellations| J[Batch Order Cancellations]
+    
+    F --&gt; K[Select Orders for Status Update]
+    K --&gt; L{Order Selection Method}
+    L --&gt;|Manual Selection| M[User Selects Individual Orders]
+    L --&gt;|Filter-Based| N[Apply Filters to Select Orders]
+    L --&gt;|Import from File| O[Upload Order List File]
+    
+    M --&gt; P[Display Order Selection Grid]
+    P --&gt; Q[User Checks Orders to Update]
+    Q --&gt; R[Select New Status for Selected Orders]
+    
+    N --&gt; S[Configure Selection Filters]
+    S --&gt; T{Filter Criteria}
+    T --&gt;|Date Range| U[Set Order Date Range]
+    T --&gt;|Customer| V[Select Specific Customers]
+    T --&gt;|Current Status| W[Filter by Current Order Status]
+    T --&gt;|Order Type| X[Filter by Order Type]
+    
+    U --&gt; Y[Apply Date Filters]
+    V --&gt; Y
+    W --&gt; Y
+    X --&gt; Y
+    Y --&gt; Z[Display Filtered Orders]
+    Z --&gt; R
+    
+    O --&gt; AA[Process Order List File]
+    AA --&gt; BB{File Processing}
+    BB --&gt;|File Invalid| CC[Show Error: Invalid file format]
+    BB --&gt;|Orders Not Found| DD[Show Error: Orders not found in system]
+    BB --&gt;|File Valid| EE[Load Orders from File]
+    EE --&gt; R
+    
+    R --&gt; FF[Select Target Status]
+    FF --&gt; GG{Status Validation}
+    GG --&gt;|Invalid Status Transition| HH[Show Error: Invalid status change]
+    GG --&gt;|Valid Status Transition| II[Preview Status Changes]
+    
+    II --&gt; JJ[Show Batch Update Preview]
+    JJ --&gt; KK{User Action}
+    KK --&gt;|Cancel Batch| LL[Return to Batch Options]
+    KK --&gt;|Modify Selection| MM[Return to Order Selection]
+    KK --&gt;|Execute Batch Update| NN[Process Status Updates]
+    
+    NN --&gt; OO[Update Order Statuses]
+    OO --&gt; PP{Update Results}
+    PP --&gt;|Some Failures| QQ[Show Partial Success Results]
+    PP --&gt;|All Success| RR[Show Complete Success Results]
+    PP --&gt;|All Failures| SS[Show Batch Failure Results]
+    
+    G --&gt; TT[Select Orders for Delivery Confirmation]
+    TT --&gt; UU[Apply Delivery Filters]
+    UU --&gt; VV[Show Orders Ready for Delivery Confirmation]
+    VV --&gt; WW[User Confirms Deliveries]
+    WW --&gt; XX[Batch Update to Delivered Status]
+    XX --&gt; YY[Update Delivery Dates and Times]
+    YY --&gt; ZZ[Generate Delivery Confirmations]
+    
+    H --&gt; AAA[Select Orders for Invoice Generation]
+    AAA --&gt; BBB[Filter Orders Ready for Invoicing]
+    BBB --&gt; CCC[Group Orders by Customer]
+    CCC --&gt; DDD[Preview Invoice Generation]
+    DDD --&gt; EEE{User Action}
+    EEE --&gt;|Generate Individual Invoices| FFF[Create Separate Invoice per Order]
+    EEE --&gt;|Generate Combined Invoices| GGG[Create Combined Invoices per Customer]
+    EEE --&gt;|Cancel| LL
+    
+    FFF --&gt; HHH[Process Individual Invoice Creation]
+    GGG --&gt; III[Process Combined Invoice Creation]
+    HHH --&gt; JJJ[Generate Invoice PDFs]
+    III --&gt; JJJ
+    JJJ --&gt; KKK[Show Invoice Generation Results]
+    
+    I --&gt; LLL[Select Payments for Batch Processing]
+    LLL --&gt; MMM[Configure Payment Processing Options]
+    MMM --&gt; NNN{Payment Processing Type}
+    NNN --&gt;|Payment Allocation| OOO[Batch Allocate Payments to Invoices]
+    NNN --&gt;|Payment Import| PPP[Batch Import Payment Data]
+    NNN --&gt;|Payment Export| QQQ[Batch Export Payment Data]
+    
+    OOO --&gt; RRR[Show Available Payments and Invoices]
+    RRR --&gt; SSS[Auto-Match Payments to Invoices]
+    SSS --&gt; TTT[Show Allocation Preview]
+    TTT --&gt; UUU[Process Payment Allocations]
+    
+    J --&gt; VVV[Select Orders for Cancellation]
+    VVV --&gt; WWW[Show Cancellation Confirmation]
+    WWW --&gt; XXX{Cancellation Validation}
+    XXX --&gt;|Orders Already Delivered| YYY[Show Error: Cannot cancel delivered orders]
+    XXX --&gt;|Orders Being Processed| ZZZ[Show Warning: Orders in process]
+    XXX --&gt;|Orders Can Be Cancelled| AAAA[Process Cancellations]
+    
+    ZZZ --&gt; BBBB{User Choice}
+    BBBB --&gt;|Cancel Anyway| CCCC[Force Cancel Processing Orders]
+    BBBB --&gt;|Skip Processing Orders| DDDD[Cancel Only Non-Processing Orders]
+    
+    AAAA --&gt; EEEE[Update Order Statuses to Cancelled]
+    CCCC --&gt; EEEE
+    DDDD --&gt; EEEE
+    EEEE --&gt; FFFF[Release Allocated Inventory]
+    FFFF --&gt; GGGG[Update Customer Notifications]
+    GGGG --&gt; HHHH[Generate Cancellation Reports]
+    
+    QQ --&gt; IIII[Show Detailed Results with Errors]
+    RR --&gt; JJJJ[Show Success Summary]
+    SS --&gt; KKKK[Show Error Details and Retry Options]
+    KKK --&gt; LLLL[Show Invoice Summary]
+    UUU --&gt; MMMM[Show Payment Allocation Results]
+    HHHH --&gt; NNNN[Show Cancellation Summary]
+    
+    CC --&gt; O
+    DD --&gt; O
+    HH --&gt; FF
+    MM --&gt; K
+    YYY --&gt; OOOO[Allow Selection Modification]
+    OOOO --&gt; VVV
+    
+    IIII --&gt; PPPP[Allow Retry Failed Items]
+    KKKK --&gt; PPPP
+    PPPP --&gt; QQQQ{User Retry Action}
+    QQQQ --&gt;|Retry All Failed| RRRR[Retry Failed Operations]
+    QQQQ --&gt;|Retry Selected| SSSS[Select Items to Retry]
+    QQQQ --&gt;|Cancel Retry| TTTT[Accept Partial Results]
+    
+    RRRR --&gt; UUUU[Re-process Failed Items]
+    SSSS --&gt; VVVV[Re-process Selected Items]
+    UUUU --&gt; WWWW[Show Retry Results]
+    VVVV --&gt; WWWW
+</div><h2 id="5-order-workflow-automation-rules">5. Order Workflow Automation Rules </h2>
+<div class="mermaid">flowchart TD
+    A[Order Status Change Trigger] --&gt; B[Evaluate Automation Rules]
+    B --&gt; C{Rule Type Analysis}
+    C --&gt;|Status-Based Rule| D[Process Status Change Rules]
+    C --&gt;|Time-Based Rule| E[Process Scheduled Rules]
+    C --&gt;|Condition-Based Rule| F[Process Conditional Rules]
+    C --&gt;|Event-Based Rule| G[Process Event-Driven Rules]
+    
+    D --&gt; H{Status Change Analysis}
+    H --&gt;|Order Created| I[Apply New Order Rules]
+    H --&gt;|Order Approved| J[Apply Approval Rules]
+    H --&gt;|Order In Process| K[Apply Processing Rules]
+    H --&gt;|Order Delivered| L[Apply Delivery Rules]
+    H --&gt;|Order Invoiced| M[Apply Invoice Rules]
+    H --&gt;|Order Paid| N[Apply Payment Rules]
+    
+    E --&gt; O{Time-Based Rule Types}
+    O --&gt;|Daily Rules| P[Process Daily Automation]
+    O --&gt;|Weekly Rules| Q[Process Weekly Automation]
+    O --&gt;|Monthly Rules| R[Process Monthly Automation]
+    O --&gt;|Recurring Rules| S[Process Recurring Automation]
+    
+    F --&gt; T{Condition Evaluation}
+    T --&gt;|Customer Conditions| U[Evaluate Customer-Based Rules]
+    T --&gt;|Product Conditions| V[Evaluate Product-Based Rules]
+    T --&gt;|Amount Conditions| W[Evaluate Amount-Based Rules]
+    T --&gt;|Date Conditions| X[Evaluate Date-Based Rules]
+    
+    G --&gt; Y{Event Type Analysis}
+    Y --&gt;|External System Event| Z[Process External Integration Rules]
+    Y --&gt;|User Action Event| AA[Process User-Triggered Rules]
+    Y --&gt;|System Event| BB[Process System-Generated Rules]
+    
+    I --&gt; CC[Execute New Order Actions]
+    CC --&gt; DD{New Order Actions}
+    DD --&gt;|Auto-Assign Sales Rep| EE[Assign Sales Representative]
+    DD --&gt;|Auto-Set Priority| FF[Set Order Priority Based on Customer]
+    DD --&gt;|Auto-Apply Pricing| GG[Apply Customer-Specific Pricing]
+    DD --&gt;|Auto-Schedule Delivery| HH[Schedule Delivery Based on Location]
+    DD --&gt;|Auto-Send Notifications| II[Send Order Confirmation Notifications]
+    
+    J --&gt; JJ[Execute Approval Actions]
+    JJ --&gt; KK{Approval Actions}
+    KK --&gt;|Auto-Release to Processing| LL[Release Order for Processing]
+    KK --&gt;|Auto-Allocate Inventory| MM[Allocate Required Inventory]
+    KK --&gt;|Auto-Schedule Production| NN[Schedule Production if Needed]
+    KK --&gt;|Auto-Update Customer| OO[Notify Customer of Approval]
+    
+    K --&gt; PP[Execute Processing Actions]
+    PP --&gt; QQ{Processing Actions}
+    QQ --&gt;|Auto-Create Pick Lists| RR[Generate Picking Documents]
+    QQ --&gt;|Auto-Update Inventory| SS[Update Inventory Reservations]
+    QQ --&gt;|Auto-Schedule Shipping| TT[Schedule Shipping/Delivery]
+    QQ --&gt;|Auto-Generate Labels| UU[Create Shipping Labels]
+    
+    L --&gt; VV[Execute Delivery Actions]
+    VV --&gt; WW{Delivery Actions}
+    WW --&gt;|Auto-Update Status| XX[Update Order to Delivered]
+    WW --&gt;|Auto-Capture Signatures| YY[Process Delivery Confirmations]
+    WW --&gt;|Auto-Release Inventory| ZZ[Release Allocated Inventory]
+    WW --&gt;|Auto-Trigger Invoicing| AAA[Initiate Invoice Generation]
+    WW --&gt;|Auto-Send Confirmations| BBB[Send Delivery Confirmations]
+    
+    M --&gt; CCC[Execute Invoice Actions]
+    CCC --&gt; DDD{Invoice Actions}
+    DDD --&gt;|Auto-Send Invoice| EEE[Email Invoice to Customer]
+    DDD --&gt;|Auto-Update Accounting| FFF[Post to Accounting System]
+    DDD --&gt;|Auto-Set Payment Terms| GGG[Apply Payment Terms]
+    DDD --&gt;|Auto-Schedule Follow-up| HHH[Schedule Payment Follow-up]
+    
+    N --&gt; III[Execute Payment Actions]
+    III --&gt; JJJ{Payment Actions}
+    JJJ --&gt;|Auto-Allocate Payment| KKK[Allocate Payment to Invoices]
+    JJJ --&gt;|Auto-Update Customer Account| LLL[Update Customer Credit Status]
+    JJJ --&gt;|Auto-Generate Receipt| MMM[Generate Payment Receipt]
+    JJJ --&gt;|Auto-Close Orders| NNN[Close Fully Paid Orders]
+    
+    P --&gt; OOO[Execute Daily Automation]
+    OOO --&gt; PPP{Daily Automation Tasks}
+    PPP --&gt;|Overdue Order Review| QQQ[Review and Flag Overdue Orders]
+    PPP --&gt;|Inventory Check| RRR[Check Inventory for Pending Orders]
+    PPP --&gt;|Payment Reminder| SSS[Send Payment Reminders]
+    PPP --&gt;|Delivery Scheduling| TTT[Auto-Schedule Next Day Deliveries]
+    
+    Q --&gt; UUU[Execute Weekly Automation]
+    UUU --&gt; VVV{Weekly Automation Tasks}
+    VVV --&gt;|Recurring Order Processing| WWW[Process Weekly Recurring Orders]
+    VVV --&gt;|Customer Statement Generation| XXX[Generate Weekly Statements]
+    VVV --&gt;|Performance Reporting| YYY[Generate Performance Reports]
+    
+    R --&gt; ZZZ[Execute Monthly Automation]
+    ZZZ --&gt; AAAA{Monthly Automation Tasks}
+    AAAA --&gt;|Commission Processing| BBBB[Calculate Sales Commissions]
+    AAAA --&gt;|Customer Aging Reports| CCCC[Generate Aging Reports]
+    AAAA --&gt;|Inventory Reconciliation| DDDD[Reconcile Inventory Levels]
+    
+    U --&gt; EEEE[Evaluate Customer Rules]
+    EEEE --&gt; FFFF{Customer-Based Conditions}
+    FFFF --&gt;|VIP Customer| GGGG[Apply VIP Processing Rules]
+    FFFF --&gt;|New Customer| HHHH[Apply New Customer Rules]
+    FFFF --&gt;|Credit Hold Customer| IIII[Apply Credit Hold Rules]
+    FFFF --&gt;|High-Value Customer| JJJJ[Apply High-Value Customer Rules]
+    
+    V --&gt; KKKK[Evaluate Product Rules]
+    KKKK --&gt; LLLL{Product-Based Conditions}
+    LLLL --&gt;|Controlled Products| MMMM[Apply Regulatory Compliance Rules]
+    LLLL --&gt;|High-Value Products| NNNN[Apply Security Rules]
+    LLLL --&gt;|Perishable Products| OOOO[Apply Expedited Processing Rules]
+    LLLL --&gt;|Custom Products| PPPP[Apply Custom Processing Rules]
+    
+    W --&gt; QQQQ[Evaluate Amount Rules]
+    QQQQ --&gt; RRRR{Amount-Based Conditions}
+    RRRR --&gt;|High-Value Orders| SSSS[Apply High-Value Processing Rules]
+    RRRR --&gt;|Small Orders| TTTT[Apply Minimum Order Rules]
+    RRRR --&gt;|Bulk Orders| UUUU[Apply Bulk Processing Rules]
+    
+    X --&gt; VVVV[Evaluate Date Rules]
+    VVVV --&gt; WWWW{Date-Based Conditions}
+    WWWW --&gt;|Rush Orders| XXXX[Apply Expedited Processing Rules]
+    WWWW --&gt;|Future Orders| YYYY[Apply Scheduled Processing Rules]
+    WWWW --&gt;|Seasonal Orders| ZZZZ[Apply Seasonal Processing Rules]
+    
+    EE --&gt; AAAAA[Complete Automation Action]
+    FF --&gt; AAAAA
+    GG --&gt; AAAAA
+    HH --&gt; AAAAA
+    II --&gt; AAAAA
+    LL --&gt; AAAAA
+    MM --&gt; AAAAA
+    NN --&gt; AAAAA
+    OO --&gt; AAAAA
+    RR --&gt; AAAAA
+    SS --&gt; AAAAA
+    TT --&gt; AAAAA
+    UU --&gt; AAAAA
+    XX --&gt; AAAAA
+    YY --&gt; AAAAA
+    ZZ --&gt; AAAAA
+    AAA --&gt; AAAAA
+    BBB --&gt; AAAAA
+    EEE --&gt; AAAAA
+    FFF --&gt; AAAAA
+    GGG --&gt; AAAAA
+    HHH --&gt; AAAAA
+    KKK --&gt; AAAAA
+    LLL --&gt; AAAAA
+    MMM --&gt; AAAAA
+    NNN --&gt; AAAAA
+    QQQ --&gt; AAAAA
+    RRR --&gt; AAAAA
+    SSS --&gt; AAAAA
+    TTT --&gt; AAAAA
+    WWW --&gt; AAAAA
+    XXX --&gt; AAAAA
+    YYY --&gt; AAAAA
+    BBBB --&gt; AAAAA
+    CCCC --&gt; AAAAA
+    DDDD --&gt; AAAAA
+    GGGG --&gt; AAAAA
+    HHHH --&gt; AAAAA
+    IIII --&gt; AAAAA
+    JJJJ --&gt; AAAAA
+    MMMM --&gt; AAAAA
+    NNNN --&gt; AAAAA
+    OOOO --&gt; AAAAA
+    PPPP --&gt; AAAAA
+    SSSS --&gt; AAAAA
+    TTTT --&gt; AAAAA
+    UUUU --&gt; AAAAA
+    XXXX --&gt; AAAAA
+    YYYY --&gt; AAAAA
+    ZZZZ --&gt; AAAAA
+    
+    AAAAA --&gt; BBBBB[Log Automation Action]
+    BBBBB --&gt; CCCCC[Update Audit Trail]
+    CCCCC --&gt; DDDDD[Send Notifications if Required]
+    DDDDD --&gt; EEEEE[Complete Automation Cycle]
+</div><h2 id="6-advanced-workflow-business-rules-summary">6. Advanced Workflow Business Rules Summary </h2>
+<h3 id="recurring-order-rules">Recurring Order Rules </h3>
+<ul>
+<li><strong>Schedule Validation</strong>: Recurrence patterns must be logical and achievable</li>
+<li><strong>Template Requirements</strong>: Base template must contain all required order elements</li>
+<li><strong>Approval Inheritance</strong>: Recurring orders inherit approval requirements from template</li>
+<li><strong>Modification Rights</strong>: Only authorized users can modify recurring schedules</li>
+<li><strong>End Date Management</strong>: System enforces end dates and occurrence limits</li>
+</ul>
+<h3 id="template-management-rules">Template Management Rules </h3>
+<ul>
+<li><strong>Ownership</strong>: Templates have owners and sharing permissions</li>
+<li><strong>Version Control</strong>: Template changes create new versions, old versions retained</li>
+<li><strong>Usage Tracking</strong>: System tracks template usage for performance analysis</li>
+<li><strong>Validation</strong>: Templates must pass validation before they can be used</li>
+<li><strong>Sharing Restrictions</strong>: Sharing permissions controlled by user roles</li>
+</ul>
+<h3 id="approval-process-rules">Approval Process Rules </h3>
+<ul>
+<li><strong>Hierarchical Structure</strong>: Approvals follow organizational hierarchy</li>
+<li><strong>Threshold Management</strong>: Approval levels determined by configurable thresholds</li>
+<li><strong>Escalation Timeouts</strong>: Automatic escalation after configured time periods</li>
+<li><strong>Override Capabilities</strong>: Higher-level users can override lower-level rejections</li>
+<li><strong>Audit Requirements</strong>: All approval decisions logged with reasoning</li>
+</ul>
+<h3 id="batch-processing-rules">Batch Processing Rules </h3>
+<ul>
+<li><strong>Size Limitations</strong>: Batch operations limited to prevent system overload</li>
+<li><strong>Permission Validation</strong>: Users must have permissions for all items in batch</li>
+<li><strong>Transaction Safety</strong>: Batch operations use database transactions for safety</li>
+<li><strong>Error Handling</strong>: Individual failures don't stop entire batch processing</li>
+<li><strong>Recovery Options</strong>: Failed items can be retried individually or in groups</li>
+</ul>
+<h3 id="automation-rules">Automation Rules </h3>
+<ul>
+<li><strong>Trigger Events</strong>: Rules triggered by status changes, time events, or conditions</li>
+<li><strong>Action Chaining</strong>: Actions can trigger additional automation rules</li>
+<li><strong>Condition Logic</strong>: Complex conditional logic supported (AND, OR, NOT operations)</li>
+<li><strong>Exception Handling</strong>: Failed automation actions logged and can be retried</li>
+<li><strong>Override Controls</strong>: Users can disable automation for specific orders when needed</li>
+</ul>
+<h3 id="permission-requirements">Permission Requirements </h3>
+<ul>
+<li><strong>Recurring Orders</strong>: DeliveryRecurringOrderEdit for creation and modification</li>
+<li><strong>Templates</strong>: DeliveryTemplateManage for template creation and editing</li>
+<li><strong>Approvals</strong>: Role-based permissions determine approval authority levels</li>
+<li><strong>Batch Processing</strong>: DeliveryBatchProcess for all batch operations</li>
+<li><strong>Automation</strong>: DeliveryAutomationManage for rule configuration and management</li>
+</ul>
+<hr>
+<p><strong>Next</strong>: Part 6 will cover Admin &amp; Configuration Workflows (Pricing Plans, Settings, User Management)</p>
+
+      </div>
+      
+      
+    
+    
+    <script type="module">
+// TODO: If ZenUML gets integrated into mermaid in the future,
+//      we can remove the following lines.
+
+
+var MERMAID_CONFIG = ({"startOnLoad":false});
+if (typeof MERMAID_CONFIG !== 'undefined') {
+  MERMAID_CONFIG.startOnLoad = false
+  MERMAID_CONFIG.cloneCssStyles = false
+  MERMAID_CONFIG.theme = "default"
+}
+
+mermaid.initialize(MERMAID_CONFIG || {})
+if (typeof(window['Reveal']) !== 'undefined') {
+  function mermaidRevealHelper(event) {
+    var currentSlide = event.currentSlide
+    var diagrams = currentSlide.querySelectorAll('.mermaid')
+    for (var i = 0; i < diagrams.length; i++) {
+      var diagram = diagrams[i]
+      if (!diagram.hasAttribute('data-processed')) {
+        mermaid.init(null, diagram, ()=> {
+          Reveal.slide(event.indexh, event.indexv)
+        })
+      }
+    }
+  }
+  Reveal.addEventListener('slidetransitionend', mermaidRevealHelper)
+  Reveal.addEventListener('ready', mermaidRevealHelper)
+  await mermaid.run({
+    nodes: document.querySelectorAll('.mermaid')
+  })
+} else {
+  await mermaid.run({
+    nodes: document.querySelectorAll('.mermaid')
+  })
+}
+</script>
+    
+    
+    
+  
+    </body></html>
