@@ -1,0 +1,28 @@
+flowchart LR
+  %% Simplified, parser-friendly architecture flowchart
+  SeedRoot["SeedRoot - Canonical Hub"]
+  Integration["Integration Layer / Middleware"]
+  Aeon["Seed.Aeon - Consumer"]
+
+  SeedRoot --> Integration
+  Integration --> Aeon
+  Aeon --> Integration
+  Integration --> SeedRoot
+
+  subgraph SeedRootDetails
+    SR1[Customers & Accounts]
+    SR2[Product Catalog & Pricing]
+    SR3[Global Config]
+  end
+
+  subgraph IntegrationDetails
+    I1[API Gateway]
+    I2[Message Broker]
+    I3[Batch / ETL]
+  end
+
+  subgraph AeonDetails
+    A1[Local DB / Cache]
+    A2[Order Service]
+    A3[Payment Service]
+  end

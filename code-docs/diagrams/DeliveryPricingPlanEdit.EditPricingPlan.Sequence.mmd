@@ -1,0 +1,22 @@
+sequenceDiagram
+    participant U as User
+    participant UI as User Interface
+    participant VM as View Model
+    participant API as Backend API
+
+    U->>UI: Click "Edit" from detail view
+    UI->>API: Load initial data
+    API->>VM: Return pricing plan data
+    VM->>UI: Populate form fields
+    U->>UI: Modify pricing rules
+    UI->>VM: Update observables
+    VM->>VM: Recalculate prices
+    VM->>UI: Update displays
+    U->>UI: Add/remove pack rules
+    UI->>VM: Modify collections
+    VM->>UI: Update grid display
+    U->>UI: Click "Save"
+    UI->>VM: Validate changes
+    VM->>API: POST updated data
+    API->>VM: Return save result
+    VM->>UI: Show success/errors

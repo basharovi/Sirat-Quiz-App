@@ -1,0 +1,55 @@
+flowchart TD
+    A[User clicks 'Create Payment'] --> B{Check Permission: DeliveryPaymentEdit}
+    B -->|No Permission| C[Show Access Denied]
+    B -->|Has Permission| D[Navigate to Payment Creation]
+    
+    D --> E[Select Customer]
+    E --> F{Validate Customer Selection}
+    F -->|Invalid Customer| G[Show Error: Customer not found]
+    F -->|Valid Customer| H[Load Customer Details]
+    
+    H --> I[Enter Payment Details]
+    I --> J[Set Payment Method]
+    J --> K[Set Payment Date]
+    K --> L[Enter Payment Amount]
+    L --> M[Add Payment Description]
+    
+    M --> N{Validate Payment Data}
+    N -->|Amount ≤ 0| O[Show Error: Amount must be positive]
+    N -->|Date Invalid| P[Show Error: Invalid payment date]
+    N -->|Date Locked| Q[Show Error: Payment date locked by commission period]
+    N -->|Valid Data| R[Show Invoice Selection for Allocation]
+    
+    R --> S[Display Available Invoices]
+    S --> T{User Action}
+    T -->|Skip Allocation| U[Save Payment Without Allocation]
+    T -->|Allocate to Invoices| V[Begin Invoice Allocation Process]
+    
+    V --> W[User Selects Invoices & Amounts]
+    W --> X{Validate Allocation}
+    X -->|Total > Payment Amount| Y[Show Error: Over-allocated]
+    X -->|Allocation to Paid Invoice| Z[Show Error: Invoice already paid]
+    X -->|Valid Allocation| AA[Calculate Discounts & Apply Business Rules]
+    
+    AA --> BB{Check Overpayment Rules}
+    BB -->|Would Overpay| CC[Show Warning: Overpayment detected]
+    BB -->|Within Limits| DD[Save Payment & Allocations]
+    
+    CC --> EE{User Action on Warning}
+    EE -->|Cancel| FF[Return to Allocation]
+    EE -->|Continue Anyway| DD
+    
+    U --> GG[Save Payment]
+    DD --> GG
+    GG --> HH{Save Successful?}
+    HH -->|Error| II[Show Save Error]
+    HH -->|Success| JJ[Redirect to Payment Detail]
+    
+    O --> I
+    P --> I
+    Q --> I
+    Y --> W
+    Z --> W
+    FF --> W
+    II --> KK[Allow Retry]
+    KK --> GG

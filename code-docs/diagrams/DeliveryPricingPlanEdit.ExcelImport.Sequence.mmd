@@ -1,0 +1,20 @@
+sequenceDiagram
+    participant U as User
+    participant UI as Import Dialog
+    participant VM as View Model
+    participant API as Import API
+
+    U->>UI: Click "Excel Import"
+    UI->>UI: Show import dialog
+    U->>UI: Select Excel file
+    UI->>VM: File selected
+    VM->>VM: Validate file format
+    U->>UI: Click "Import"
+    UI->>API: Upload file
+    API->>API: Parse Excel content
+    API->>API: Validate data
+    API->>VM: Return import results
+    VM->>UI: Show success/error report
+    U->>UI: Review results
+    UI->>UI: Close dialog
+    UI->>VM: Refresh pricing plan data

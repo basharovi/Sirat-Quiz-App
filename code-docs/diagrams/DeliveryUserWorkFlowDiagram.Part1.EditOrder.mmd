@@ -1,0 +1,49 @@
+flowchart TD
+    A[User clicks Edit Order] --> B{Check Order Edit Permissions}
+    B -->|No Permission| C[Show Access Denied]
+    B -->|Has Permission| D{Check Order Status}
+    
+    D -->|Order Processing Started| E[Show Error: Cannot edit - processing started]
+    D -->|Order Locked by Master Invoice| F[Show Error: Locked by master invoice]
+    D -->|Order Can Be Edited| G[Load Order Edit Page]
+    
+    G --> H[Display Current Order Details]
+    H --> I[User Makes Changes]
+    I --> J{What Did User Change?}
+    
+    J -->|Schedule Date| K{Validate New Date}
+    J -->|Packs/Quantities| L{Validate Pack Changes}
+    J -->|Order Type| M{Validate Type Change}
+    J -->|Notes/Reference| N[Update Non-Critical Fields]
+    
+    K -->|Invalid Date| O[Show Date Error]
+    K -->|Valid Date| P[Check Date Conflicts]
+    P -->|Conflict Exists| Q[Show Conflict Error]
+    P -->|No Conflict| R[Accept Date Change]
+    
+    L -->|Invalid Packs| S[Show Pack Error]
+    L -->|Valid Packs| T[Recalculate Order Total]
+    
+    M -->|Order→Invoice| U{Check Can Convert to Invoice}
+    M -->|Invoice→Order| V{Check Can Convert to Order}
+    U -->|Cannot Convert| W[Show Conversion Error]
+    U -->|Can Convert| X[Set Invoice Date & Delivered Flag]
+    V -->|Cannot Convert| Y[Show Conversion Error]
+    V -->|Can Convert| Z[Clear Invoice Date & Delivered Flag]
+    
+    R --> AA[Save Changes]
+    T --> AA
+    X --> AA
+    Z --> AA
+    N --> AA
+    
+    AA --> BB{Save Successful?}
+    BB -->|Error| CC[Show Save Error]
+    BB -->|Success| DD[Show Success Message & Refresh]
+    
+    O --> I
+    Q --> I
+    S --> I
+    W --> I
+    Y --> I
+    CC --> I

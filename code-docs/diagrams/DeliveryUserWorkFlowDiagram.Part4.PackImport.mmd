@@ -1,0 +1,51 @@
+flowchart TD
+    A[User Selects Import Packs] --> B{Check Permission: DeliveryPackImportExport}
+    B -->|No Permission| C[Show Access Denied]
+    B -->|Has Permission| D[Show Pack Import Options]
+    
+    D --> E{Pack Import Type}
+    E -->|Individual Packs| F[Upload Pack Data File]
+    E -->|Pack Templates| G[Upload Pack Template File]
+    E -->|Inventory Sync| H[Import from Inventory System]
+    
+    F --> I[Select Pack Data File]
+    I --> J{File Validation}
+    J -->|Invalid Format| K[Show Error: Unsupported file format]
+    J -->|File Valid| L[Parse Pack Data]
+    
+    L --> M[Validate Pack Information]
+    M --> N{Pack Data Validation}
+    N -->|Pack Code Missing| O[Mark Error: Pack code required]
+    N -->|Pack Code Duplicate| P[Mark Warning: Pack already exists]
+    N -->|Product Mapping Invalid| Q[Mark Error: Product not found]
+    N -->|Quantity Invalid| R[Mark Error: Invalid quantity]
+    N -->|Price Invalid| S[Mark Error: Invalid price]
+    N -->|Customer Assignment Invalid| T[Mark Error: Invalid customer]
+    N -->|Valid Pack Data| U[Mark Pack Ready for Import]
+    
+    G --> V[Process Pack Templates]
+    V --> W{Template Validation}
+    W -->|Template Structure Invalid| X[Show Error: Invalid template format]
+    W -->|Missing Template Data| Y[Show Error: Required template fields missing]
+    W -->|Template Valid| Z[Create Pack Definitions from Template]
+    
+    H --> AA[Connect to Inventory System]
+    AA --> BB{Inventory Connection}
+    BB -->|Connection Failed| CC[Show Error: Cannot connect to inventory]
+    BB -->|Connection Success| DD[Retrieve Inventory Pack Data]
+    
+    DD --> EE{Inventory Data Retrieval}
+    EE -->|No Data Found| FF[Show Message: No pack data in inventory]
+    EE -->|Data Retrieved| GG[Process Inventory Pack Data]
+    
+    GG --> HH[Map Inventory Data to Delivery Packs]
+    HH --> II{Mapping Validation}
+    II -->|Mapping Errors| JJ[Show Mapping Issues]
+    II -->|Mapping Success| U
+    
+    O --> KK[Continue Processing Next Pack]
+    P --> KK
+    Q --> KK
+    R --> KK
+    S --> KK
+{

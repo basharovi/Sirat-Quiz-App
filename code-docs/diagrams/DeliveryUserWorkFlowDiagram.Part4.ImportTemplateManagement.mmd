@@ -1,0 +1,116 @@
+flowchart TD
+    A[User Accesses Import Templates] --> B{Check Permission: DeliveryTemplateManage}
+    B -->|No Permission| C[Show Access Denied]
+    B -->|Has Permission| D[Show Template Management Screen]
+    
+    D --> E[Display Available Templates]
+    E --> F{Template Actions}
+    F -->|Download Template| G[Select Template Type]
+    F -->|Create Template| H[Create New Template]
+    F -->|Modify Template| I[Edit Existing Template]
+    F -->|Delete Template| J[Delete Template]
+    
+    G --> K{Template Type Selection}
+    K -->|Order Import Template| L[Generate Order Template]
+    K -->|Payment Import Template| M[Generate Payment Template]
+    K -->|Pack Import Template| N[Generate Pack Template]
+    K -->|Customer Import Template| O[Generate Customer Template]
+    
+    L --> P[Create Excel Template with Order Fields]
+    M --> Q[Create Excel Template with Payment Fields]
+    N --> R[Create Excel Template with Pack Fields]
+    O --> S[Create Excel Template with Customer Fields]
+    
+    P --> T[Add Data Validation Rules]
+    Q --> T
+    R --> T
+    S --> T
+    
+    T --> U[Add Example Data Rows]
+    U --> V[Add Field Descriptions]
+    V --> W[Generate Template File]
+    W --> X[Offer Template Download]
+    
+    H --> Y[Template Creation Wizard]
+    Y --> Z[Select Base Template Type]
+    Z --> AA[Customize Template Fields]
+    AA --> BB{Field Customization}
+    BB -->|Add Fields| CC[Add Custom Fields]
+    BB -->|Remove Fields| DD[Remove Unwanted Fields]
+    BB -->|Modify Validation| EE[Modify Field Validation Rules]
+    BB -->|Reorder Fields| FF[Change Field Order]
+    
+    CC --> GG[Configure New Field Properties]
+    GG --> HH{Field Type}
+    HH -->|Text Field| II[Set Text Validation Rules]
+    HH -->|Numeric Field| JJ[Set Numeric Validation Rules]
+    HH -->|Date Field| KK[Set Date Validation Rules]
+    HH -->|Lookup Field| LL[Set Lookup Validation Rules]
+    
+    II --> MM[Save Field Configuration]
+    JJ --> MM
+    KK --> MM
+    LL --> MM
+    
+    DD --> NN[Remove Selected Fields]
+    EE --> OO[Update Field Validation]
+    FF --> PP[Reorder Field Sequence]
+    
+    MM --> QQ[Update Template Definition]
+    NN --> QQ
+    OO --> QQ
+    PP --> QQ
+    
+    QQ --> RR{More Customization?}
+    RR -->|Yes| BB
+    RR -->|No| SS[Finalize Template]
+    
+    SS --> TT[Generate Custom Template]
+    TT --> UU[Save Template Configuration]
+    UU --> VV[Offer Template Download]
+    
+    I --> WW[Load Existing Template]
+    WW --> XX[Show Current Template Structure]
+    XX --> YY{Template Modification}
+    YY -->|Edit Field Properties| ZZ[Modify Field Settings]
+    YY -->|Add/Remove Fields| AAA[Change Template Structure]
+    YY -->|Update Validation| BBB[Update Validation Rules]
+    YY -->|Change Examples| CCC[Update Example Data]
+    
+    ZZ --> DDD[Apply Field Changes]
+    AAA --> EEE[Apply Structure Changes]
+    BBB --> FFF[Apply Validation Changes]
+    CCC --> GGG[Apply Example Changes]
+    
+    DDD --> HHH[Save Template Updates]
+    EEE --> HHH
+    FFF --> HHH
+    GGG --> HHH
+    
+    HHH --> III{Save Result}
+    III -->|Save Error| JJJ[Show Error: Cannot save template]
+    III -->|Save Success| KKK[Show Success & Offer Download]
+    
+    J --> LLL[Show Delete Confirmation]
+    LLL --> MMM{User Confirmation}
+    MMM -->|Cancel Delete| D
+    MMM -->|Confirm Delete| NNN[Delete Template]
+    
+    NNN --> OOO{Delete Result}
+    OOO -->|Delete Error| PPP[Show Error: Cannot delete template]
+    OOO -->|Delete Success| QQQ[Show Success & Refresh List]
+    
+    X --> RRR{Download Action}
+    VV --> RRR
+    KKK --> RRR
+    RRR -->|Download| SSS[Start Template Download]
+    RRR -->|Cancel| D
+    
+    SSS --> TTT{Download Result}
+    TTT -->|Success| UUU[Show Download Success]
+    TTT -->|Error| VVV[Show Download Error]
+    
+    JJJ --> WW
+    PPP --> D
+    VVV --> WWW[Allow Retry Download]
+    WWW --> RRR

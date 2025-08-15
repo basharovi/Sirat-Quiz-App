@@ -1,0 +1,71 @@
+flowchart TD
+    A[User Selects Import Payments] --> B{Check Permission: DeliveryPaymentImportExport}
+    B -->|No Permission| C[Show Access Denied]
+    B -->|Has Permission| D[Show Import File Selection]
+    
+    D --> E[User Selects Excel/CSV File]
+    E --> F[Upload File]
+    F --> G{File Validation}
+    G -->|File Too Large| H[Show Error: File size limit exceeded]
+    G -->|Invalid Format| I[Show Error: Invalid file format]
+    G -->|Valid File| J[Parse File Contents]
+    
+    J --> K{Parse Results}
+    K -->|Parse Error| L[Show Error: Cannot read file contents]
+    K -->|Parse Success| M[Display Import Preview]
+    
+    M --> N[Show Row-by-Row Validation Status]
+    N --> O[User Reviews Import Data]
+    O --> P{User Action}
+    P -->|Cancel Import| Q[Return to Previous Screen]
+    P -->|Fix Errors| R[Allow Row-by-Row Editing]
+    P -->|Import Valid Rows| S[Proceed with Import]
+    
+    R --> T[Edit Row Data Inline]
+    T --> U{Re-validate Edited Row}
+    U -->|Still Invalid| V[Show Validation Errors]
+    U -->|Now Valid| W[Mark Row as Ready]
+    W --> X{More Rows to Fix?}
+    X -->|Yes| R
+    X -->|No| O
+    
+    S --> Y[Begin Import Process]
+    Y --> Z[Process Each Valid Row]
+    Z --> AA{Row Processing}
+    
+    AA -->|Customer Not Found| BB[Skip Row - Log Error]
+    AA -->|Invalid Payment Date| CC[Skip Row - Log Error]
+    AA -->|Date Locked| DD[Skip Row - Log Error]
+    AA -->|Amount Invalid| EE[Skip Row - Log Error]
+    AA -->|Row Valid| FF[Create Payment Record]
+    
+    FF --> GG{Payment Creation}
+    GG -->|Creation Error| HH[Skip Row - Log Error]
+    GG -->|Creation Success| II[Process Invoice Allocations]
+    
+    II --> JJ{Allocation Processing}
+    JJ -->|Invoice Not Found| KK[Create Payment Only - Log Warning]
+    JJ -->|Allocation Error| KK
+    JJ -->|Allocation Success| LL[Complete Row Processing]
+    
+    BB --> MM[Continue to Next Row]
+    CC --> MM
+    DD --> MM
+    EE --> MM
+    HH --> MM
+    KK --> MM
+    LL --> MM
+    
+    MM --> NN{More Rows?}
+    NN -->|Yes| Z
+    NN -->|No| OO[Generate Import Summary]
+    
+    OO --> PP[Show Import Results]
+    PP --> QQ[Display Success/Error Counts]
+    QQ --> RR[Show Error Log for Failed Rows]
+    RR --> SS[Allow Download of Error Report]
+    
+    H --> D
+    I --> D
+    L --> D
+    V --> T

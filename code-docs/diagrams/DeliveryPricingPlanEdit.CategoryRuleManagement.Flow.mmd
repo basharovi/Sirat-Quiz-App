@@ -1,0 +1,23 @@
+flowchart TD
+    A[User types category name] --> B[Autocomplete search]
+    B --> C[Select from results]
+    C --> D[Choose pack filter type]
+    
+    D --> E{Pack Filter}
+    E -->|Any Pack| F[Apply to all packs]
+    E -->|Specific Pack| G[Select pack type]
+    E -->|Default Delivery| H[Use default pack]
+    
+    F --> I[Configure pricing]
+    G --> I
+    H --> I
+    
+    I --> J{Pricing Method}
+    J -->|Cost Plus| K[Enter percentage]
+    J -->|Fixed Price| L[Enter amount]
+    J -->|Parent Plus| M[Configure adjustment]
+    
+    K --> N[Validate and save]
+    L --> N
+    M --> N
+    N --> O[Update affected items]

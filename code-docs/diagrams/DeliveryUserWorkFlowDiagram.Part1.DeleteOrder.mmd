@@ -1,0 +1,27 @@
+flowchart TD
+    A[User clicks Delete Order] --> B{Check Permission: DeliveryOrderEdit}
+    B -->|No Permission| C[Show Access Denied]
+    B -->|Has Permission| D{Check Order Status}
+    
+    D -->|Has Payments| E[Show Error: Cannot delete - has payments]
+    D -->|Part of Master Invoice| F[Show Error: Cannot delete - part of master invoice]
+    D -->|Order Delivered| G{Check Delete Invoice Permission}
+    D -->|Can Delete| H[Show Delete Confirmation]
+    
+    G -->|No Invoice Delete Permission| I[Show Error: Cannot delete delivered orders]
+    G -->|Has Permission| H
+    
+    H --> J{User Confirms Delete?}
+    J -->|Cancel| K[Return to Order]
+    J -->|Confirm| L[Show Final Warning]
+    
+    L --> M{User Confirms Final Delete?}
+    M -->|Cancel| K
+    M -->|Confirm| N[Delete Order & Related Data]
+    
+    N --> O{Delete Successful?}
+    O -->|Error| P[Show Delete Error]
+    O -->|Success| Q[Redirect to Order List]
+    
+    P --> R[Allow Retry]
+    R --> N

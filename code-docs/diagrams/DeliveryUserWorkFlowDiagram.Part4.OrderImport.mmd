@@ -1,0 +1,105 @@
+flowchart TD
+    A[User Selects Import Orders] --> B{Check Permission: DeliveryOrderImportExport}
+    B -->|No Permission| C[Show Access Denied]
+    B -->|Has Permission| D[Show Import File Selection]
+    
+    D --> E[Select Import Type]
+    E --> F{Import Type Options}
+    F -->|Excel File| G[Upload Excel File (.xlsx, .xls)]
+    F -->|CSV File| H[Upload CSV File (.csv)]
+    F -->|Template Download| I[Download Import Template]
+    
+    I --> J[User Downloads Template]
+    J --> K[User Fills Template & Returns to Upload]
+    K --> D
+    
+    G --> L[Process Excel File]
+    H --> L
+    L --> M{File Validation}
+    M -->|File Too Large| N[Show Error: File exceeds size limit]
+    M -->|Invalid Format| O[Show Error: Unsupported file format]
+    M -->|Cannot Read| P[Show Error: File corrupted or protected]
+    M -->|File Valid| Q[Parse File Contents]
+    
+    Q --> R{Parse Results}
+    R -->|Parse Error| S[Show Error: Cannot read file structure]
+    R -->|Missing Headers| T[Show Error: Required columns missing]
+    R -->|Parse Success| U[Validate Import Data]
+    
+    U --> V[Process Each Row]
+    V --> W{Row Validation}
+    W -->|Customer Missing/Invalid| X[Mark Row Error: Invalid customer]
+    W -->|Order Date Invalid| Y[Mark Row Error: Invalid date]
+    W -->|Product Not Found| Z[Mark Row Error: Product not found]
+    W -->|Quantity Invalid| AA[Mark Row Error: Invalid quantity]
+    W -->|Price Invalid| BB[Mark Row Error: Invalid price]
+    W -->|Required Fields Missing| CC[Mark Row Error: Missing required data]
+    W -->|Duplicate Order| DD[Mark Row Warning: Potential duplicate]
+    W -->|Row Valid| EE[Mark Row Ready for Import]
+    
+    X --> FF[Continue to Next Row]
+    Y --> FF
+    Z --> FF
+    AA --> FF
+    BB --> FF
+    CC --> FF
+    DD --> FF
+    EE --> FF
+    
+    FF --> GG{More Rows?}
+    GG -->|Yes| V
+    GG -->|No| HH[Show Import Preview]
+    
+    HH --> II[Display Row-by-Row Status]
+    II --> JJ[Show Summary: Valid/Invalid/Warning Counts]
+    JJ --> KK{User Action}
+    KK -->|Cancel Import| LL[Return to File Selection]
+    KK -->|Fix Errors| MM[Allow Inline Row Editing]
+    KK -->|Import Valid Rows| NN[Proceed with Import]
+    KK -->|Download Error Report| OO[Generate Error Report]
+    
+    MM --> PP[Edit Invalid Row Data]
+    PP --> QQ{Re-validate Edited Row}
+    QQ -->|Still Invalid| RR[Show Validation Errors]
+    QQ -->|Now Valid| SS[Update Row Status]
+    SS --> TT{More Errors to Fix?}
+    TT -->|Yes| MM
+    TT -->|No| HH
+    
+    OO --> UU[Generate Excel/CSV with Error Details]
+    UU --> VV[Allow Download of Error Report]
+    VV --> KK
+    
+    NN --> WW[Begin Import Process]
+    WW --> XX[Create Orders from Valid Rows]
+    XX --> YY{Order Creation Loop}
+    
+    YY --> ZZ{Create Individual Order}
+    ZZ -->|Customer Validation Failed| AAA[Skip Row - Log Error]
+    ZZ -->|Product Validation Failed| BBB[Skip Row - Log Error]
+    ZZ -->|Price Calculation Error| CCC[Skip Row - Log Error]
+    ZZ -->|Order Creation Error| DDD[Skip Row - Log Error]
+    ZZ -->|Order Created Successfully| EEE[Log Success & Continue]
+    
+    AAA --> FFF[Continue to Next Row]
+    BBB --> FFF
+    CCC --> FFF
+    DDD --> FFF
+    EEE --> FFF
+    
+    FFF --> GGG{More Rows to Process?}
+    GGG -->|Yes| YY
+    GGG -->|No| HHH[Generate Import Summary]
+    
+    HHH --> III[Show Final Results]
+    III --> JJJ[Display Success/Error Counts]
+    JJJ --> KKK[Show Detailed Import Log]
+    KKK --> LLL[Allow Download of Import Results]
+    
+    N --> D
+    O --> D
+    P --> D
+    S --> D
+    T --> D
+    LL --> D
+    RR --> PP

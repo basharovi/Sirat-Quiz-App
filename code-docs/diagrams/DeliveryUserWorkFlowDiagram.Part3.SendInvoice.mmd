@@ -1,0 +1,82 @@
+flowchart TD
+    A[User clicks 'Send Invoice'] --> B{Check Permission: DeliveryMasterInvoiceSend}
+    B -->|No Permission| C[Show Access Denied]
+    B -->|Has Permission| D{Check Invoice Status}
+    
+    D -->|Invoice Not Closed| E[Show Error: Must close invoice first]
+    D -->|Already Sent| F[Show Send History & Options]
+    D -->|Ready to Send| G[Load Send Options Screen]
+    
+    F --> H{User Action}
+    H -->|View Send History| I[Show Previous Send Attempts]
+    H -->|Resend Invoice| J[Proceed to Send Options]
+    H -->|Cancel| K[Return to Invoice View]
+    
+    G --> L[Display Send Configuration]
+    J --> L
+    
+    L --> M[Show Email Settings]
+    M --> N[Pre-populate Customer Email Addresses]
+    N --> O{Email Address Validation}
+    O -->|No Email Addresses| P[Show Error: No customer email found]
+    O -->|Invalid Addresses| Q[Show Error: Invalid email format]
+    O -->|Valid Addresses| R[Allow Email Customization]
+    
+    R --> S[User Reviews/Edits Email Recipients]
+    S --> T[Set Email Subject Line]
+    T --> U[Set Email Body Message]
+    U --> V[Select PDF Attachment Options]
+    
+    V --> W{PDF Attachment Options}
+    W -->|Detailed Invoice| X[Include Full Invoice PDF]
+    W -->|Summary Only| Y[Include Summary PDF]
+    W -->|No Attachment| Z[Email Only - No PDF]
+    
+    X --> AA[Verify Invoice PDF Exists]
+    AA --> BB{PDF Status}
+    BB -->|PDF Missing| CC[Generate Invoice PDF First]
+    BB -->|PDF Available| DD[Prepare Email with PDF]
+    
+    CC --> EE{PDF Generation}
+    EE -->|Generation Failed| FF[Show Error: Cannot generate PDF]
+    EE -->|Generation Success| DD
+    
+    Y --> GG[Generate Summary PDF]
+    GG --> HH{Summary PDF Result}
+    HH -->|Generation Failed| II[Show Warning: Summary unavailable]
+    HH -->|Generation Success| JJ[Prepare Email with Summary]
+    
+    Z --> KK[Prepare Text-Only Email]
+    
+    DD --> LL[Show Send Preview]
+    JJ --> LL
+    KK --> LL
+    
+    LL --> MM{User Action}
+    MM -->|Edit Email| NN[Return to Email Editing]
+    MM -->|Cancel Send| OO[Cancel Send Process]
+    MM -->|Send Now| PP[Execute Send]
+    
+    NN --> S
+    
+    PP --> QQ[Begin Email Send Process]
+    QQ --> RR{Email Send Result}
+    RR -->|Send Failed| SS[Log Error & Show Send Failure]
+    RR -->|Send Success| TT[Log Send Success]
+    
+    TT --> UU[Update Invoice Send Status]
+    UU --> VV[Record Send Timestamp]
+    VV --> WW[Update Send History]
+    WW --> XX[Show Send Success Message]
+    
+    SS --> YY[Show Send Error Details]
+    YY --> ZZ{User Action}
+    ZZ -->|Retry Send| AAA[Return to Send Options]
+    ZZ -->|Cancel| BBB[Return to Invoice View]
+    
+    AAA --> L
+    
+    P --> CCC[Allow Manual Email Entry]
+    Q --> CCC
+    CCC --> R
+    FF --> DDD[Allow Continue Without PDF]

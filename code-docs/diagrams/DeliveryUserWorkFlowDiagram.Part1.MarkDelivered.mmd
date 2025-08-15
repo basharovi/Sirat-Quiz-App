@@ -1,0 +1,26 @@
+flowchart TD
+    A[User clicks 'Mark as Delivered'] --> B{Check Permission: DeliveryOrderMarkAsDelivered}
+    B -->|No Permission| C[Show Access Denied]
+    B -->|Has Permission| D{Check Order Status}
+    
+    D -->|Already Delivered| E[Show: Already marked as delivered]
+    D -->|Is Unapproved| F[Show Error: Cannot deliver unapproved order]
+    D -->|Can Be Delivered| G[Show Delivery Confirmation Dialog]
+    
+    G --> H{User Confirms Delivery?}
+    H -->|Cancel| I[Return to Order Detail]
+    H -->|Confirm| J[Set Delivered Date & Time]
+    
+    J --> K[Calculate Invoice Date]
+    K --> L{Invoice Date Calculation}
+    L -->|Use Schedule Date| M[Set Invoice Date = Schedule Date]
+    L -->|Use Delivery Date| N[Set Invoice Date = Today]
+    
+    M --> O[Save Order as Invoice]
+    N --> O
+    O --> P{Save Successful?}
+    P -->|Error| Q[Show Save Error]
+    P -->|Success| R[Show Success & Update Display]
+    
+    Q --> S[Allow Retry]
+    S --> O

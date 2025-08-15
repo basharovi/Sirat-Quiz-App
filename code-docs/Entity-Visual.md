@@ -19,7 +19,7 @@ graph TD
   BillingPeriod[BillingPeriod]
   BillingItem[BillingItem]
   Catalog[Catalog]
-  Product[Product]
+  Product[Product1]
   Inventory[Inventory]
   ServiceTicket[ServiceTicket]
   ApplicationEvent[ApplicationEvent]
