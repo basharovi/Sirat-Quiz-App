@@ -1,0 +1,216 @@
+{
+  "enums": [
+    {
+      "name": "DeliveryOrderPackUpdateType",
+      "values": ["Manual", "Automatic", "PricingPlan"],
+      "location": "Feature enums",
+      "storage": "string",
+      "examples": ["Repository.cs:85"]
+    },
+    {
+      "name": "RouteListColumn", 
+      "values": ["Name", "Address", "City", "State"],
+      "location": "RouteListColumn.cs:6",
+      "storage": "string",
+      "clientPersisted": true
+    },
+    {
+      "name": "CustomerListColumn",
+      "location": "CustomerListColumn.cs:6", 
+      "storage": "string",
+      "clientPersisted": true
+    },
+    {
+      "name": "ItemListColumn",
+      "location": "ItemListColumn.cs:6",
+      "storage": "string", 
+      "clientPersisted": true
+    },
+    {
+      "name": "DeliveryPricingPlanPackFilterType",
+      "location": "Common delivery enums",
+      "storage": "string",
+      "examples": ["Repository.cs:79"]
+    }
+  ],
+  "moneyFields": [
+    {
+      "field": "PriceInCents",
+      "type": "int",
+      "entity": "DeliveryPricingPlanPackRuleHistory",
+      "examples": ["DeliveryPricingPlanPackRuleHistory.cs"]
+    },
+    {
+      "field": "OriginalPriceInCents", 
+      "type": "int?",
+      "entity": "Various",
+      "nullable": true
+    },
+    {
+      "field": "DesiredPriceInCents",
+      "type": "int",
+      "entity": "PlanogramItem", 
+      "examples": ["PlanogramItem.cs:23"]
+    },
+    {
+      "field": "CostInCents",
+      "type": "int",
+      "entity": "Various cost entities"
+    }
+  ],
+  "conversionUtilities": [
+    {
+      "method": "DollarsToCents",
+      "signature": "decimal → int",
+      "examples": ["Repository.cs:106", "Repository.cs:164"]
+    },
+    {
+      "method": "CentsToDollars", 
+      "signature": "int → decimal",
+      "examples": ["Repository.cs:106", "Repository.cs:164"]
+    },
+    {
+      "method": "ParseCurrency",
+      "signature": "string → decimal",
+      "examples": ["EmailSettingsBuilder.ascx.cs:173"]
+    },
+    {
+      "method": "FormatCurrency",
+      "signature": "decimal → string", 
+      "usage": "Display formatting"
+    }
+  ],
+  "mappingExtensions": [
+    {
+      "method": "MapTo<T>",
+      "signature": "string → enum",
+      "examples": ["Repository.cs:220", "Repository.cs:350"]
+    },
+    {
+      "method": "MapToNullable<T>",
+      "signature": "string → enum?", 
+      "examples": ["Repository.cs:484-485", "Repository.cs:912-913"]
+    },
+    {
+      "method": "MapToString",
+      "signature": "enum → string",
+      "examples": ["Repository.cs:85"]
+    }
+  ],
+  "repositories": [
+    {
+      "name": "Repository",
+      "type": "static class",
+      "location": "c:\\Cantaloupe\\Versioned\\main\\Src\\Common\\Delivery\\Repository.cs",
+      "methods": ["LoadDeliveryMasterInvoiceConfiguration"]
+    },
+    {
+      "name": "Repository", 
+      "type": "instance class",
+      "location": "c:\\Cantaloupe\\Websites\\Seed.Aeon\\DeliveryFeatures\\DeliveryPricingPlanCommon\\Repository.cs:15",
+      "constructor": "primary with ICurrentIdentityOperatorDataAccessFactory"
+    },
+    {
+      "name": "ItemEditRepository",
+      "type": "instance class",
+      "location": "c:\\Cantaloupe\\Websites\\Seed.Aeon\\SetupFeatures\\SetupItemsFeature\\ItemEditRepository.cs:20",
+      "constructor": "primary with ICurrentIdentityOperatorDataAccessFactory"
+    },
+    {
+      "name": "WarehouseInventoryAccountabilityFeature.Repository",
+      "type": "instance class", 
+      "location": "c:\\Cantaloupe\\Websites\\Seed.Aeon\\WarehouseFeatures\\WarehouseInventoryAccountabilityFeature\\Repository.cs:14",
+      "constructor": "primary with ICurrentIdentityOperatorDataAccessFactory"
+    },
+    {
+      "name": "ItemTaxCategoriesRepository",
+      "type": "sealed instance class",
+      "location": "c:\\Cantaloupe\\Websites\\Seed.Aeon\\SetupFeatures\\SetupItemsFeature\\ItemTaxCategoriesRepository.cs:14", 
+      "constructor": "primary with ICurrentIdentityOperatorDataAccessFactory"
+    }
+  ],
+  "efConfigurations": [
+    {
+      "attribute": "DecimalPrecision(8, 5)",
+      "usage": "Rates and percentages",
+      "examples": ["DeliveryPricingPlanHistory.cs:28"]
+    },
+    {
+      "attribute": "DecimalPrecision(19, 4)",
+      "usage": "Financial amounts", 
+      "examples": ["BillingPlan.cs:24"]
+    },
+    {
+      "attribute": "DecimalPrecision(18, 6)",
+      "usage": "Quantities and weights"
+    },
+    {
+      "attribute": "[Key] [Column(\"EntityNameId\")]",
+      "usage": "Entity key pattern",
+      "examples": ["DeliveryPricingPlanHistory entity"]
+    }
+  ],
+  "asyncPatterns": [
+    {
+      "method": "SaveTransaction",
+      "signature": "async Task<JsonResult>",
+      "location": "BaseWarehouseTransactionEditController.cs:242",
+      "usage": "External API calls"
+    },
+    {
+      "method": "PostTransactionAsync",
+      "signature": "with CancellationToken.None", 
+      "location": "BaseWarehouseTransactionEditController.cs:319",
+      "usage": "Warehouse processor client"
+    },
+    {
+      "method": "LoadScheduleRouteGeometryAsync",
+      "signature": "with ConfigureAwait(false)",
+      "location": "Repository.cs:181", 
+      "usage": "Geometry repository calls"
+    }
+  ],
+  "errorHandling": [
+    {
+      "pattern": "ArgumentNullException",
+      "examples": ["Lingo.cs:41", "Lingo.cs:50", "Lingo.cs:58"]
+    },
+    {
+      "pattern": "ArgumentException",
+      "examples": ["Converters.cs:40", "Program.cs:14"]
+    },
+    {
+      "pattern": "Direct exceptions",
+      "note": "No Result<T> pattern found"
+    }
+  ],
+  "dtoPatterns": [
+    {
+      "suffix": "RequestModel",
+      "interface": "IEntityCustomFieldValuesSaveRequestModel",
+      "examples": ["SaveSupplierRequestModel.cs:13", "EditRequestModel.cs:15"] 
+    },
+    {
+      "suffix": "Response", 
+      "examples": ["LoadInitialDataResponse", "LoadWarehousesResponse"]
+    },
+    {
+      "suffix": "Row",
+      "usage": "Data transfer objects",
+      "examples": ["PricingPlanHistoryRow.cs:5", "DeliveryMasterInvoiceConfigurationRow"]
+    }
+  ],
+  "statistics": {
+    "enumsFound": "50+",
+    "moneyFieldsFound": "30+", 
+    "repositoriesFound": "20+",
+    "mapToUsages": "15+",
+    "conversionUtilitiesUsages": "20+"
+  },
+  "keyFileLocations": {
+    "utilities": "c:\\Cantaloupe\\Versioned\\main\\Src\\Common\\ConvertUtilities.cs",
+    "entities": "c:\\Cantaloupe\\Versioned\\main\\Src\\Libraries\\Business\\Data\\Data.OperatorSchema\\Entities\\",
+    "repositories": "c:\\Cantaloupe\\Websites\\Seed.Aeon\\{Feature}Feature\\",
+    "enums": "Distributed across feature folders"
+  }
+}
