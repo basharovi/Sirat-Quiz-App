@@ -7,69 +7,54 @@ This document provides visual flow diagrams and decision trees for the Cantaloup
 
 ### High-Level Process Flow
 ```mermaid
-sequenceDiagram
-    participant User as User Browser
-    participant Controller as DeliveryOrderEditController
-    participant PackManager as DeliveryOrderTemplatePackManager
-    participant PricingPlan as Delivery.PricingPlan
-    participant SharedPP as SharedPricingPlans.PricingPlan
-    participant Database as Database
+flowchart TD
+    A[User POST LoadItem] --> B[DeliveryOrderEditController]
+    B --> C[LoadPricingPlanId]
+    C --> D{PricingPlan Found?}
+    D -->|No| Z[Return Empty]
+    D -->|Yes| E[PricingPlan.Load]
+    E --> F[Build PricingPlan Instance]
+    F --> G[LoadMachineBranchId]
+    G --> H[LoadItemCost with BranchId]
 
-    User->>Controller: POST /LoadItem (MachineId, ItemId)
-    Controller->>Database: LoadPricingPlanId(MachineId)
-    Database-->>Controller: PricingPlanId
-    
-    Controller->>PricingPlan: Load(ConnectionInfo, PricingPlanId)
-    PricingPlan->>Database: Load pricing plan data + inheritance chain
-    Database-->>PricingPlan: PricingPlan data, Parent plans, Rules
-    PricingPlan->>SharedPP: new PricingPlan(costPlus, filter, rules...)
-    SharedPP-->>PricingPlan: Initialized pricing plan
-    PricingPlan-->>Controller: PricingPlan instance
-    
-    Controller->>PackManager: CreateItems(machineId, itemCosts, pricingPlan...)
-    
-    loop For each item pack
-        PackManager->>SharedPP: CalculatePrice(packId, itemId, cost...)
-        SharedPP->>SharedPP: Check pack rules
-        SharedPP->>SharedPP: Check category rules  
-        SharedPP->>SharedPP: Apply cost-plus calculation
-        SharedPP-->>PackManager: Calculated price
-    end
-    
-    PackManager-->>Controller: ItemModels with calculated prices
-    Controller-->>User: JSON response with priced items
+    H --> I[CreateItems with Resolved Cost]
+    I --> J[Create PackModels]
+    J --> K[Calculate Price for Each Pack]
+    K --> L[Apply Pricing Rules]
+    L --> M[Finalize and Round Price]
+    M --> N[Return JSON Response]
+
+    style Z fill:#ffcccc
+    style N fill:#ccffcc
 ```
 
 ### Detailed Request Processing Flow
 ```mermaid
 flowchart TD
-    A[User clicks Load Item] --> B[DeliveryOrderEditController.LoadItem]
-    B --> C{Machine has Pricing Plan?}
-    C -->|No| D[Throw PricingPlanNotFound Exception]
-    C -->|Yes| E[Load PricingPlan.Load(connectionInfo, planId)]
-    
-    E --> F[Load Base Pricing Plan Row]
-    F --> G[Build Inheritance Chain]
-    G --> H[Load Pack Rules Dictionary]
-    H --> I[Load Category Rules List]
-    I --> J[Create SharedPricingPlans Instance]
-    
-    J --> K[DeliveryOrderTemplatePackManager.CreateItems]
-    K --> L[Query Item-Pack Combinations]
-    L --> M[Load Item Costs]
-    
-    M --> N{For Each Pack}
-    N --> O[Call pricingPlan.CalculatePrice]
+    A[User Triggers Load Item] --> B[DeliveryOrderEditController.LoadItem]
+    B --> C[LoadPricingPlanId from DB]
+    C --> D{PricingPlan Found?}
+    D -->|No| E[Return Error]
+    D -->|Yes| F[PricingPlan.Load]
+
+    F --> G[Load Base Plan Data]
+    G --> H[Build Inheritance Chain]
+    H --> I[Load Pack Rules Dictionary]
+    I --> J[Load Category Rules List]
+    J --> K[Create SharedPricingPlans Instance]
+
+    K --> L[CreateItems Manager Call]
+    L --> M[Query Item-Pack Combinations]
+    M --> N[Load Branch-Aware Item Costs]
+
+    N --> O[Calculate Price for Each Pack]
     O --> P[Create PackModel with Price]
     P --> Q{More Packs?}
-    Q -->|Yes| N
-    Q -->|No| R[Create ItemModels Collection]
-    
-    R --> S[Return JSON Response to User]
-    S --> T[User Sees Priced Items]
-    
-    style D fill:#ffcccc
-    style T fill:#ccffcc
+    Q -->|Yes| O
+    Q -->|No| R[Assemble ItemModels and Return JSON]
+
+    style E fill:#ffcccc
+    style R fill:#ccffcc
 ```
 
 ## Price Calculation Decision Flow
@@ -79,51 +64,47 @@ flowchart TD
 flowchart TD
     A[CalculatePrice Called] --> B[Check Pack-Specific Rules]
     B --> C{Pack Rule Exists?}
-    C -->|Yes| D{Rule Has Fixed Price?}
+    C -->|Yes| D{Has Fixed Price?}
     C -->|No| E[Check Category Rules]
-    
-    D -->|Yes| F[Return Fixed Price]
-    D -->|No| G{Rule Has Cost-Plus Rate?}
-    G -->|Yes| H[Calculate with Pack Rate]
+
+    D -->|Yes| F[Use Fixed Price from Pack Rule]
+    D -->|No| G{Has CostPlus Rate Override?}
+    G -->|Yes| H[Apply Pack-Level CostPlus Rate]
     G -->|No| E
-    
-    E --> I{Loop Category Rules}
-    I --> J{Rule Matches Category?}
-    J -->|No| K{More Rules?}
-    J -->|Yes| L{Pack Type Matches?}
-    
-    L -->|No| K
-    L -->|Yes| M{Rule Has Fixed Price?}
-    M -->|Yes| N[Return Category Fixed Price]
-    M -->|No| O{Rule Has Cost-Plus Rate?}
-    O -->|Yes| P[Calculate with Category Rate]
-    O -->|No| K
-    
+
+    E --> I[Iterate Category Rules]
+    I --> J{Rule Matches Item/Category/Pack?}
+    J -->|No| K{More Category Rules?}
+    J -->|Yes| L{Has Fixed Price?}
+    L -->|Yes| M[Use Fixed Price from Category Rule]
+    L -->|No| N{Has CostPlus Rate?}
+    N -->|Yes| O[Apply Category-Level CostPlus Rate]
+    N -->|No| K
+
     K -->|Yes| I
-    K -->|No| Q[Use Default Cost-Plus Rate]
-    
-    H --> R[CalculateCostPlusRatePackPrice]
-    P --> R
-    Q --> R
-    
-    R --> S{Item Cost Available?}
-    S -->|No| T[Return null]
-    S -->|Yes| U{Is Invoice-Only Item?}
-    U -->|Yes| V[Return $0.00]
-    U -->|No| W[Calculate: cost × (1 + rate)]
-    W --> X[Round to 2 decimal places]
-    
-    F --> Y[Round and Return]
-    N --> Y
-    X --> Y
-    V --> Y
-    Y --> Z[Final Price]
-    
+    K -->|No| P[Use Plan Default CostPlus Rate]
+
+    H --> Q[Calculate Final Price]
+    O --> Q
+    P --> Q
+
+    Q --> R{Item Cost Available?}
+    R -->|No| S[Return null]
+    R -->|Yes| T{Is Invoice-Only Item?}
+    T -->|Yes| U[Return Cost with No Markup]
+    T -->|No| V[Calculate Cost times Rate]
+    V --> W[Apply Rounding and Caps]
+    U --> W
+    F --> W
+    M --> W
+
+    W --> X[Return Final Price]
+
     style F fill:#e1f5fe
-    style N fill:#e1f5fe
-    style V fill:#fff3e0
-    style T fill:#ffebee
-    style Z fill:#e8f5e8
+    style M fill:#e1f5fe
+    style U fill:#fff3e0
+    style S fill:#ffebee
+    style X fill:#e8f5e8
 ```
 
 ### Pack Allowance Decision Tree
@@ -171,27 +152,18 @@ flowchart TD
 ### Parent Plan Traversal Flow
 ```mermaid
 flowchart TD
-    A[Start with Current Pricing Plan] --> B[Load Plan Data from Database]
+    A[Start with Current Pricing Plan] --> B[Load Plan Data from DB]
     B --> C[Add Current Plan Rules to List]
-    C --> D{Plan has Parent?}
-    
+    C --> D{Plan Has Parent?}
     D -->|No| E[Rules Collection Complete]
     D -->|Yes| F[Load Parent Plan Data]
     F --> G[Add Parent Rules to List]
     G --> H[Set Parent as Current Plan]
     H --> D
-    
-    E --> I[Return Hierarchically Ordered Rules]
-    
+    E --> I[Return Ordered Rules List]
+
+    style E fill:#e8f5e8
     style I fill:#e8f5e8
-    
-    subgraph "Rule Priority Order"
-    J[1. Current Plan Rules - HIGHEST]
-    K[2. Immediate Parent Rules]
-    L[3. Grandparent Rules]
-    M[4. ... (up the chain)]
-    N[5. Root Parent Rules - LOWEST]
-    end
 ```
 
 ### Effective Date Handling
@@ -243,29 +215,23 @@ flowchart TD
 ### Special Case Handling
 ```mermaid
 flowchart TD
-    A[Special Case Check] --> B{Is Invoice-Only Item?}
-    B -->|Yes| C[Return $0.00 - Free for invoice]
-    
-    B -->|No| D{Cost-Plus Rate Calculation}
-    D --> E{Item cost is zero?}
-    E -->|Yes| F[Return $0.00 - No markup on zero]
-    
-    E -->|No| G{Cost-Plus Rate is zero?}
-    G -->|Yes| H[Return item cost as-is]
-    
-    G -->|No| I[Calculate: cost × (1 + rate)]
-    I --> J{Result exceeds maximum?}
-    J -->|Yes| K[Apply maximum price cap]
-    J -->|No| L[Return calculated result]
-    
-    K --> M[Log pricing cap applied]
-    M --> N[Return capped price]
-    
+    A[Begin Special Case Checks] --> B{Is Invoice-Only Item?}
+    B -->|Yes| C[Return Cost with No Markup]
+    B -->|No| D{Is Item Cost Zero?}
+    D -->|Yes| E[Return Zero Price]
+    D -->|No| F{Is CostPlus Rate Zero?}
+    F -->|Yes| G[Return Item Cost As-Is]
+    F -->|No| H[Calculate Cost times Rate]
+    H --> I{Apply Price Caps?}
+    I -->|Yes| J[Apply Cap and Log]
+    I -->|No| K[Round to Standard Precision]
+    J --> L[Return Final Capped Price]
+    K --> L
+
     style C fill:#fff3e0
-    style F fill:#fff3e0
-    style H fill:#e3f2fd
+    style E fill:#fff3e0
+    style G fill:#e3f2fd
     style L fill:#e8f5e8
-    style N fill:#fff8e1
 ```
 
 ## Performance Optimization Flow
