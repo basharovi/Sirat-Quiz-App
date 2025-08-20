@@ -1,0 +1,10 @@
+PRICING PLAN TEST INDEX
+==============================
+
+[Basic] Simple
+  └─ 9 packs, Plan ID 1
+
+[Nested] NestedWithItemCategoryRules
+  └─ 9 packs, Plan ID 7
+
+

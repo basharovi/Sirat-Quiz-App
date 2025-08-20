@@ -47,7 +47,7 @@ ALTER TABLE [dbo].[DeliveryPricingPlanHistory]  WITH CHECK ADD  CONSTRAINT [CK_D
 GO
 ALTER TABLE [dbo].[DeliveryPricingPlanHistory] CHECK CONSTRAINT [CK_DeliveryPricingPlanHistory_DeliveryPricingPlanId_ParentDeliveryPricingPlanId]
 GO
-ALTER TABLE [dbo].[DeliveryPricingPlanHistory]  WITH CHECK ADD  CONSTRAINT [CK_DeliveryPricingPlanHistory_PackFilterType] CHECK  (([PackFilterType] IS NULL OR ([PackFilterType]='PRN' OR [PackFilterType]='OVR' OR [PackFilterType]='NEC' OR [PackFilterType]='ANY')))
+ALTER TABLE [dbo].[DeliveryPricingPlanHistory]  WITH CHECK ADD  CONSTRAINT [CK_DeliveryPricingPlanHistory_PackFilterType] CHECK  (([PackFilterType] IS NULL OR [PackFilterType]='OVR' OR [PackFilterType]='NEC' OR [PackFilterType]='ANY'))
 GO
 ALTER TABLE [dbo].[DeliveryPricingPlanHistory] CHECK CONSTRAINT [CK_DeliveryPricingPlanHistory_PackFilterType]
 GO

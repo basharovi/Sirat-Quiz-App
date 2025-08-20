@@ -40,6 +40,10 @@ This documentation serves as your **"Google Maps"** for the Cantaloupe codebase.
 ## Feature Deep Dives
 *Comprehensive feature implementation details*
 
+- **[pricing-plan-calculation-system.md](Feature-Deep-Dives/pricing-plan-calculation-system.md)** - Complete pricing calculation engine, branch costs, rule precedence
+- **[pricing-plan-integration-tests.md](Feature-Deep-Dives/pricing-plan-integration-tests.md)** - Comprehensive integration test documentation with examples
+- **[pricing-plan-test-analysis.md](Feature-Deep-Dives/pricing-plan-test-analysis.md)** - Auto-generated analysis of all test cases with detailed breakdown
+- **[pricing-plan-user-flow-diagrams.md](Feature-Deep-Dives/pricing-plan-user-flow-diagrams.md)** - Visual workflow diagrams and decision trees
 - **[delivery-pricing-plan-editing.md](Feature-Deep-Dives/delivery-pricing-plan-editing.md)** - Pricing plan CRUD operations, business rules, validation
 - **[delivery-warehouse-sync.md](Feature-Deep-Dives/delivery-warehouse-sync.md)** - Warehouse synchronization process and data flow
 - **[aeon-permissions-system.md](Feature-Deep-Dives/aeon-permissions-system.md)** - RBAC implementation, permission bundles, user groups
@@ -64,6 +68,7 @@ This documentation serves as your **"Google Maps"** for the Cantaloupe codebase.
 *FAQs, code snippets, and troubleshooting guides*
 
 - **[common-questions-faq.md](Quick-Reference/common-questions-faq.md)** - Frequently asked questions with direct answers
+- **[pricing-plan-tests-guide.md](Quick-Reference/pricing-plan-tests-guide.md)** - Fast commands and troubleshooting for pricing plan integration tests
 - **[code-snippets-recipes.md](Quick-Reference/code-snippets-recipes.md)** - Copy-paste code patterns and utility functions
 - **[db-script-quick-guide.md](Quick-Reference/db-script-quick-guide.md)** - Quick DB script writing checklist and examples
 - **[delivery-user-workflows.md](Quick-Reference/delivery-user-workflows.md)** - User workflow diagrams and process flows
