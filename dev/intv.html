@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive Interview Scorecard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Chosen Palette: Warm Neutrals with a Slate Blue Accent -->
+    <!-- Application Structure Plan: A flat, single-page layout similar to a Google Sheet. All content, including candidate info, questions, and the dynamic summary, is stacked vertically. This eliminates the need for scrolling within a specific container, creating a more fluid and continuous user experience. The dynamic summary section is placed at the top for immediate visibility of key metrics. The new PDF export feature adds a final step for documenting the results by generating a new, print-optimized section that is not visible on the live page. -->
+    <!-- Visualization & Content Choices: 
+        - Report Info: Candidate Details -> Goal: Inform -> Presentation: Standard text inputs -> Interaction: User typing. Justification: Standard, universally understood method for basic data entry.
+        - Report Info: List of 23 questions -> Goal: Organize/Input -> Presentation: Grouped lists with radio buttons (1-5) and textareas. -> Interaction: Click to score, type for notes. Justification: Radio buttons are faster than dropdowns for a small, fixed range. Grouping maintains the report's logical structure.
+        - Report Info: Aggregated scores -> Goal: Inform/Summarize -> Presentation: Large numerical display for average score. -> Interaction: Updates automatically on score change. Justification: Provides an immediate, high-level summary of performance.
+        - Report Info: Individual scores for all questions -> Goal: Compare/Analyze -> Viz: Radar Chart (Chart.js/Canvas) -> Interaction: Redraws on score change, tooltips on hover. Justification: A radar chart is superior to a bar chart for creating a holistic "skill profile," making it easy to spot imbalances, strengths, and weaknesses at a glance.
+        - Report Info: Final Recommendation -> Goal: Decide -> Presentation: Styled buttons. -> Interaction: Click to select. Justification: Clear, actionable call to make a final decision.
+        - Report Info: Final Scorecard -> Goal: Document -> Presentation: PDF Export Button -> Interaction: Clicks to generate and download a PDF of the entire page content. Justification: Provides a permanent, shareable record of the evaluation.
+    -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f7f3e9; /* Soft, inviting background */
+            background-image: linear-gradient(45deg, #fefce8 25%, transparent 25%), linear-gradient(-45deg, #fefce8 25%, transparent 25%), linear-gradient(45deg, transparent 75%, #fefce8 75%), linear-gradient(-45deg, transparent 75%, #fefce8 75%);
+            background-size: 20px 20px;
+            background-position: 0 0, 0 10px, 10px -10px, -10px 0px;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 500px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 320px;
+            max-height: 400px;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 400px;
+                max-height: 500px;
+            }
+        }
+        .score-radio-label {
+            transition: all 0.2s ease-in-out;
+        }
+        .score-radio:checked + .score-radio-label {
+            transform: scale(1.1);
+        }
+        .score-radio:checked + .score-radio-label {
+            transform: scale(1.1);
+        }
+        .score-radio-label.is-selected {
+            color: white;
+            transform: scale(1.1);
+            box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+            animation: pulse 0.3s ease-in-out;
+        }
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.15); }
+            100% { transform: scale(1.1); }
+        }
+        .score-radio-label.is-selected.red { background-color: #ef4444; border-color: #b91c1c; }
+        .score-radio-label.is-selected.orange { background-color: #f97316; border-color: #c2410c; }
+        .score-radio-label.is-selected.yellow { background-color: #eab308; border-color: #a16207; }
+        .score-radio-label.is-selected.lime { background-color: #84cc16; border-color: #4d7c0f; }
+        .score-radio-label.is-selected.green { background-color: #22c55e; border-color: #15803d; }
+        .pdf-review-section {
+            display: none;
+        }
+        /* New styling for a loading message */
+        .loading-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(255, 255, 255, 0.8);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #4b5563;
+        }
+    </style>
+</head>
+<body class="bg-stone-50 text-stone-800">
+
+    <div class="container mx-auto p-4 sm:p-6 lg:p-8">
+        <header class="text-center mb-10">
+            <h1 class="text-4xl md:text-5xl font-extrabold text-stone-900 drop-shadow-md">Interactive Interview Scorecard</h1>
+            <p class="text-stone-600 mt-2 text-lg">A simple, effective, and professional way to evaluate candidates.</p>
+        </header>
+
+        <main class="space-y-12">
+            
+            <!-- Overall Summary Section at the Top -->
+            <div class="bg-white p-6 rounded-2xl shadow-lg border-t-4 border-slate-700">
+                <section id="summary-section">
+                    <h2 class="text-2xl font-bold mb-4 text-center">Performance Summary</h2>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 items-center text-center">
+                        <div class="bg-slate-100 p-6 rounded-xl">
+                            <p class="text-sm font-medium text-slate-600 uppercase tracking-wider">Average Score</p>
+                            <p id="average-score" class="text-5xl font-bold text-slate-800 mt-2">0.0<span class="text-2xl text-slate-500">/5</span></p>
+                        </div>
+                        <div class="md:col-span-2">
+                             <h3 class="text-lg font-bold mb-2">Skill Profile</h3>
+                             <p class="text-center text-sm text-stone-500 mb-4">A visual breakdown of the candidate's strengths and weaknesses.</p>
+                            <div class="chart-container">
+                                <canvas id="feedbackChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+            
+            <!-- Main Form Section -->
+            <div class="bg-white p-6 rounded-2xl shadow-lg">
+                <div id="form-container">
+                    <section id="candidate-details" class="mb-8 pb-6 border-b-2 border-stone-200">
+                        <h2 class="text-2xl font-bold mb-4">Candidate Information</h2>
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                            <input type="text" id="candidate-name" placeholder="Candidate Name" class="w-full p-3 border border-stone-300 rounded-xl focus:ring-2 focus:ring-slate-500 focus:border-slate-500 transition">
+                            <input type="text" id="interviewer-name" placeholder="Interviewer Name" class="w-full p-3 border border-stone-300 rounded-xl focus:ring-2 focus:ring-slate-500 focus:border-slate-500 transition">
+                            <input type="date" id="interview-date" class="w-full p-3 border border-stone-300 rounded-xl focus:ring-2 focus:ring-slate-500 focus:border-slate-500 text-stone-500 transition">
+                        </div>
+                    </section>
+                    
+                    <div id="questions-list" class="space-y-10">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Overall Feedback and Actions -->
+            <div class="bg-white p-6 rounded-2xl shadow-lg border-b-4 border-slate-700">
+                <section id="feedback-section">
+                    <h2 class="text-2xl font-bold mb-4">Overall Feedback & Recommendation</h2>
+                    <textarea id="overall-feedback" placeholder="Enter overall feedback and a detailed summary here..." rows="7" class="w-full p-4 border border-stone-300 rounded-xl focus:ring-2 focus:ring-slate-500 focus:border-slate-500 transition"></textarea>
+                    <div class="mt-6">
+                        <h3 class="font-semibold mb-3 text-center text-lg">Final Recommendation</h3>
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                            <button class="recommendation-btn p-4 font-bold rounded-xl bg-green-50 text-green-800 hover:bg-green-100 transition-all duration-300 ease-in-out transform hover:scale-105">👍 Hire</button>
+                            <button class="recommendation-btn p-4 font-bold rounded-xl bg-amber-50 text-amber-800 hover:bg-amber-100 transition-all duration-300 ease-in-out transform hover:scale-105">🤔 Consider</button>
+                            <button class="recommendation-btn p-4 font-bold rounded-xl bg-red-50 text-red-800 hover:bg-red-100 transition-all duration-300 ease-in-out transform hover:scale-105">👎 Reject</button>
+                        </div>
+                    </div>
+                    <div class="mt-8 flex justify-center">
+                        <button id="export-pdf-btn" class="flex-1 p-4 text-sm font-bold rounded-xl bg-slate-700 text-white hover:bg-slate-800 transition-all duration-300 ease-in-out transform hover:scale-105">Export as PDF</button>
+                    </div>
+                </section>
+            </div>
+
+            <!-- This section is hidden on the live page and is used exclusively for PDF generation -->
+            <div id="pdf-content" class="pdf-review-section p-8"></div>
+        </main>
+    </div>
+    
+    <!-- Loading overlay for PDF generation -->
+    <div id="loading-overlay" class="loading-overlay hidden">
+        Generating PDF...
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const questions = [
+                { id: 'q1', text: 'English clarity', category: 'Technical Skills', notes: '' },
+                { id: 'q2', text: 'Concurrency vs Parallelism', category: 'Technical Skills', notes: '' },
+                { id: 'q3', text: 'Async gives what?', category: 'Technical Skills', notes: '' },
+                { id: 'q4', text: 'Thread vs Task', category: 'Technical Skills', notes: '' },
+                { id: 'q5', text: 'foreach vs for', category: 'Technical Skills', notes: '' },
+                { id: 'q6', text: 'GC generations', category: 'Technical Skills', notes: '' },
+                { id: 'q7', text: 'Microservices & Sagas', category: 'Technical Skills', notes: '' },
+                { id: 'q8', text: 'Compilation pipeline', category: 'Technical Skills', notes: '' },
+                { id: 'q9', text: 'Collections interfaces', category: 'Technical Skills', notes: '' },
+                { id: 'q10', text: 'SQL CHECK constraints', category: 'Technical Skills', notes: '' },
+                { id: 'q11', text: 'Temporal tables', category: 'Technical Skills', notes: '' },
+                { id: 'q12', text: 'EF translation pitfalls', category: 'Technical Skills', notes: '' },
+                { id: 'q13', text: 'Serverless limits', category: 'Technical Skills', notes: '' },
+                { id: 'q14', text: 'LAG vs LEAD', category: 'Technical Skills', notes: '' },
+                { id: 'q15', text: 'Single-login design', category: 'Behavioral & Professionalism', notes: '' },
+                { id: 'q16', text: 'Disagree with lead', category: 'Behavioral & Professionalism', notes: '' },
+                { id: 'q17', text: 'Conflict handling', category: 'Behavioral & Professionalism', notes: '' },
+                { id: 'q18', text: 'Scrum vs Kanban', category: 'Behavioral & Professionalism', notes: '' },
+                { id: 'q19', text: 'Multi-tenant design', category: 'Behavioral & Professionalism', notes: '' },
+                { id: 'q20', text: 'Polly/rate limiting', category: 'Behavioral & Professionalism', notes: '' },
+                { id: 'q21', text: 'Retry design', category: 'Behavioral & Professionalism', notes: '' },
+                { id: 'q22', text: 'OAuth2 basics', category: 'Behavioral & Professionalism', notes: '' },
+                { id: 'q23', text: 'Unit vs Integration tests', category: 'Behavioral & Professionalism', notes: '' }
+            ];
+
+            let scores = questions.reduce((acc, q) => ({ ...acc, [q.id]: 0 }), {});
+            
+            const questionsList = document.getElementById('questions-list');
+            const averageScoreEl = document.getElementById('average-score');
+            const formContainer = document.getElementById('form-container');
+            const exportPdfBtn = document.getElementById('export-pdf-btn');
+            const pdfContent = document.getElementById('pdf-content');
+            const candidateNameInput = document.getElementById('candidate-name');
+            const interviewerNameInput = document.getElementById('interviewer-name');
+            const interviewDateInput = document.getElementById('interview-date');
+            const overallFeedbackTextarea = document.getElementById('overall-feedback');
+            const loadingOverlay = document.getElementById('loading-overlay');
+            
+            const categories = [...new Set(questions.map(q => q.category))];
+            
+            categories.forEach(category => {
+                const categorySection = document.createElement('section');
+                categorySection.className = 'mb-8';
+
+                const categoryTitle = document.createElement('h2');
+                categoryTitle.className = 'text-xl font-bold mb-4 pb-2 border-b-2 border-stone-200';
+                categoryTitle.textContent = category;
+                categorySection.appendChild(categoryTitle);
+
+                const questionsContainer = document.createElement('div');
+                questionsContainer.className = 'space-y-6';
+                
+                questions.filter(q => q.category === category).forEach((q, index) => {
+                    const questionBlock = document.createElement('div');
+                    questionBlock.className = 'p-5 border border-stone-200 rounded-xl bg-stone-50';
+                    questionBlock.dataset.id = q.id;
+
+                    const questionHeader = document.createElement('div');
+                    questionHeader.className = 'flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4';
+                    
+                    const questionText = document.createElement('p');
+                    questionText.className = 'font-semibold text-lg';
+                    questionText.textContent = `${q.text}`;
+                    
+                    const scoreContainer = document.createElement('div');
+                    scoreContainer.className = 'flex items-center space-x-2';
+                    const colors = ['red', 'orange', 'yellow', 'lime', 'green'];
+
+                    for (let i = 1; i <= 5; i++) {
+                        const radio = document.createElement('input');
+                        radio.type = 'radio';
+                        radio.name = `score-${q.id}`;
+                        radio.value = i;
+                        radio.id = `score-${q.id}-${i}`;
+                        radio.className = 'score-radio sr-only';
+                        
+                        const label = document.createElement('label');
+                        label.htmlFor = `score-${q.id}-${i}`;
+                        label.textContent = i;
+                        label.className = `score-radio-label cursor-pointer w-9 h-9 flex items-center justify-center rounded-full border-2 border-stone-300 text-sm font-medium hover:bg-slate-100 transition duration-150 ease-in-out transform hover:scale-110`;
+                        label.dataset.color = colors[i - 1];
+                        
+                        scoreContainer.appendChild(radio);
+                        scoreContainer.appendChild(label);
+                    }
+
+                    questionHeader.appendChild(questionText);
+                    questionHeader.appendChild(scoreContainer);
+                    
+                    const notesTextarea = document.createElement('textarea');
+                    notesTextarea.dataset.id = q.id;
+                    notesTextarea.placeholder = 'Add notes...';
+                    notesTextarea.className = 'w-full p-3 mt-4 border border-stone-200 rounded-lg text-sm focus:ring-1 focus:ring-slate-400 focus:border-slate-400 transition';
+                    notesTextarea.rows = '3';
+
+                    questionBlock.appendChild(questionHeader);
+                    questionBlock.appendChild(notesTextarea);
+                    questionsContainer.appendChild(questionBlock);
+                });
+                
+                categorySection.appendChild(questionsContainer);
+                questionsList.appendChild(categorySection);
+            });
+
+            const ctx = document.getElementById('feedbackChart').getContext('2d');
+            const chartLabels = questions.map(q => {
+                const words = q.text.split(' ');
+                let lines = [];
+                let currentLine = '';
+                words.forEach(word => {
+                    if ((currentLine + ' ' + word).length <= 16) {
+                        currentLine += (currentLine === '' ? '' : ' ') + word;
+                    } else {
+                        lines.push(currentLine);
+                        currentLine = word;
+                    }
+                });
+                lines.push(currentLine);
+                return lines;
+            });
+            
+            const feedbackChart = new Chart(ctx, {
+                type: 'radar',
+                data: {
+                    labels: chartLabels,
+                    datasets: [{
+                        label: 'Candidate Score',
+                        data: Object.values(scores),
+                        backgroundColor: 'rgba(51, 65, 85, 0.2)',
+                        borderColor: 'rgb(51, 65, 85)',
+                        borderWidth: 2,
+                        pointBackgroundColor: 'rgb(51, 65, 85)',
+                        pointBorderColor: '#fff',
+                        pointHoverBackgroundColor: '#fff',
+                        pointHoverBorderColor: 'rgb(51, 65, 85)'
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        r: {
+                            angleLines: {
+                                color: 'rgba(0, 0, 0, 0.1)'
+                            },
+                            grid: {
+                                color: 'rgba(0, 0, 0, 0.1)'
+                            },
+                            pointLabels: {
+                                font: {
+                                    size: 10
+                                }
+                            },
+                            suggestedMin: 0,
+                            suggestedMax: 5,
+                            ticks: {
+                                stepSize: 1,
+                                backdropColor: 'rgba(255, 255, 255, 0.75)'
+                            }
+                        }
+                    },
+                    plugins: {
+                        legend: {
+                            display: false
+                        },
+                        tooltip: {
+                            callbacks: {
+                                title: function(context) {
+                                    return questions[context[0].dataIndex].text;
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+
+            function updateDashboard() {
+                const scoredValues = Object.values(scores).filter(score => score > 0);
+                const totalScore = scoredValues.reduce((sum, score) => sum + score, 0);
+                const average = scoredValues.length > 0 ? (totalScore / scoredValues.length).toFixed(1) : '0.0';
+                
+                averageScoreEl.innerHTML = `${average}<span class="text-2xl text-slate-500">/5</span>`;
+
+                feedbackChart.data.datasets[0].data = questions.map(q => scores[q.id]);
+                feedbackChart.update();
+            }
+
+            formContainer.addEventListener('change', (e) => {
+                if (e.target.type === 'radio') {
+                    const questionBlock = e.target.closest('[data-id]');
+                    if (questionBlock) {
+                        const questionId = questionBlock.dataset.id;
+                        const scoreValue = parseInt(e.target.value, 10);
+                        scores[questionId] = scoreValue;
+                        updateDashboard();
+                        
+                        const labels = questionBlock.querySelectorAll('.score-radio-label');
+                        labels.forEach(label => label.classList.remove('is-selected', 'red', 'orange', 'yellow', 'lime', 'green'));
+                        const selectedLabel = e.target.nextElementSibling;
+                        selectedLabel.classList.add('is-selected', selectedLabel.dataset.color);
+                    }
+                }
+            });
+
+            formContainer.addEventListener('input', (e) => {
+                if (e.target.tagName === 'TEXTAREA' && e.target.dataset.id) {
+                    const questionId = e.target.dataset.id;
+                    const questionIndex = questions.findIndex(q => q.id === questionId);
+                    if (questionIndex !== -1) {
+                        questions[questionIndex].notes = e.target.value;
+                    }
+                }
+            });
+            
+            document.getElementById('interview-date').valueAsDate = new Date();
+
+            exportPdfBtn.addEventListener('click', () => {
+                loadingOverlay.classList.remove('hidden');
+
+                const candidateName = candidateNameInput.value || 'Candidate';
+                const interviewerName = interviewerNameInput.value || 'Interviewer';
+                const date = interviewDateInput.value;
+                const overallFeedback = overallFeedbackTextarea.value;
+                const recommendation = document.querySelector('.recommendation-btn.is-selected')?.textContent.trim() || 'No Recommendation';
+                
+                const pdfHtml = `
+                    <div style="font-family: 'Inter', sans-serif; padding: 2rem;">
+                        <h1 style="font-size: 2rem; font-weight: 700; text-align: center; color: #334155;">Interview Scorecard Report</h1>
+                        <div style="display: flex; justify-content: space-around; margin-top: 2rem; padding-bottom: 1rem; border-bottom: 1px solid #e5e7eb;">
+                            <p style="font-size: 1rem;"><strong>Candidate:</strong> ${candidateName}</p>
+                            <p style="font-size: 1rem;"><strong>Interviewer:</strong> ${interviewerName}</p>
+                            <p style="font-size: 1rem;"><strong>Date:</strong> ${date}</p>
+                        </div>
+                        <div style="display: flex; justify-content: center; align-items: center; gap: 2rem; margin-top: 2rem;">
+                            <div style="text-align: center;">
+                                <p style="font-size: 0.875rem; color: #6b7280; text-transform: uppercase;">Average Score</p>
+                                <p style="font-size: 3rem; font-weight: 700; color: #334155;">${averageScoreEl.textContent}</p>
+                            </div>
+                            <div style="text-align: center;">
+                                <p style="font-size: 0.875rem; color: #6b7280; text-transform: uppercase;">Final Recommendation</p>
+                                <p style="font-size: 1.5rem; font-weight: 600; color: #334155;">${recommendation}</p>
+                            </div>
+                        </div>
+                        <h2 style="font-size: 1.5rem; font-weight: 700; margin-top: 2rem; color: #334155;">Question-by-Question Review</h2>
+                        ${questions.map(q => `
+                            <div style="border: 1px solid #e5e7eb; border-radius: 0.5rem; padding: 1rem; margin-top: 1rem; page-break-inside: avoid;">
+                                <div style="display: flex; justify-content: space-between; align-items: center;">
+                                    <p style="font-weight: 600;">${q.text}</p>
+                                    <p><strong>Score:</strong> ${scores[q.id]}</p>
+                                </div>
+                                <p style="margin-top: 0.5rem; font-size: 0.875rem; color: #6b7280;">Notes:</p>
+                                <p style="margin-top: 0.25rem; font-size: 0.875rem;">${questions.find(item => item.id === q.id)?.notes || 'No notes'}</p>
+                            </div>
+                        `).join('')}
+                        <h2 style="font-size: 1.5rem; font-weight: 700; margin-top: 2rem; color: #334155;">Overall Feedback</h2>
+                        <div style="border: 1px solid #e5e7eb; border-radius: 0.5rem; padding: 1rem; margin-top: 1rem; page-break-inside: avoid;">
+                            <p style="font-size: 0.875rem;">${overallFeedback || 'No overall feedback provided.'}</p>
+                        </div>
+                    </div>
+                `;
+                
+                pdfContent.innerHTML = pdfHtml;
+
+                const options = {
+                    filename: `Interview Scorecard - ${candidateName} (${interviewerName} - ${date}).pdf`,
+                    image: { type: 'jpeg', quality: 0.98 },
+                    html2canvas: { scale: 2 },
+                    jsPDF: { unit: 'in', format: 'letter', orientation: 'portrait' },
+                    pagebreak: { mode: 'avoid-all' }
+                };
+
+                html2pdf().from(pdfContent).set(options).save().then(() => {
+                    loadingOverlay.classList.add('hidden');
+                    pdfContent.innerHTML = '';
+                });
+            });
+            
+            const recommendationBtns = document.querySelectorAll('.recommendation-btn');
+            recommendationBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    recommendationBtns.forEach(b => {
+                        b.classList.remove('is-selected', 'bg-green-100', 'text-green-800', 'bg-amber-100', 'text-amber-800', 'bg-red-100', 'text-red-800');
+                        b.classList.add('bg-green-50', 'text-green-800');
+                        b.classList.add('bg-amber-50', 'text-amber-800');
+                        b.classList.add('bg-red-50', 'text-red-800');
+                    });
+                    btn.classList.add('is-selected');
+                    btn.classList.remove('bg-green-50', 'bg-amber-50', 'bg-red-50');
+
+                    if (btn.textContent.includes('Hire')) {
+                        btn.classList.add('bg-green-100', 'text-green-800');
+                    } else if (btn.textContent.includes('Consider')) {
+                        btn.classList.add('bg-amber-100', 'text-amber-800');
+                    } else {
+                        btn.classList.add('bg-red-100', 'text-red-800');
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
