@@ -43,7 +43,8 @@
 **Pack Analysis:**
 
 | Pack ID | Product Code | Pack Name | Items | Category | Cost | Price | Logic |
-|---------|--------------|-----------|--------|----------|------|-------|--------|| 265 | 40030 | Each | 1 | 23 | $0.22 | $0.3 | fixed price pack in same item |
+|---------|--------------|-----------|--------|----------|------|-------|--------| 
+265 | 40030 | Each | 1 | 23 | $0.22 | $0.3 | fixed price pack in same item |
 | 363 | 50009 | Each | 1 | 11 | $0.25 | $1.15 | fixed price pack in same item |
 | 698 | 200004 | Each | 1 | 56 | $1 | $1.1 | cost plus price pack in same item |
 | 1074 | 40030 | Box | 104 | 23 | $0.22 | $28.6 | pack cost plus |
@@ -73,7 +74,8 @@
 **Pack Analysis:**
 
 | Pack ID | Product Code | Pack Name | Items | Category | Cost | Price | Logic |
-|---------|--------------|-----------|--------|----------|------|-------|--------|| 522 | 150012 | Each | 1 | 39 | $0.77 | $0.93 | C4. Cost plus rule for '(any)' (21%). Pack with Each(1). Will be choosen child rule which overrides parent |
+|---------|--------------|-----------|--------|----------|------|-------|--------|
+522 | 150012 | Each | 1 | 39 | $0.77 | $0.93 | C4. Cost plus rule for '(any)' (21%). Pack with Each(1). Will be choosen child rule which overrides parent |
 | 911 | 10013 | Box | 36 | 25 | $0.28 | $1.1 | C1. Fixed price rule for Box (1.1$), overrides same rule from parent. |
 | 1028 | 45062 | Box | 64 | 35 | $0.41 | $640 | C3. Fixed Price rule for Each (10.0$). Will be choosen as an 'smallest pack' rule for Box from this category |
 | 1199 | 110007 | Box | 15 | 28 | $0.87 | $8.8 | C2. Fixed Price rule for Box (8.8$), Parent rule which will be used in the result since there is no child rule which overrides it |
